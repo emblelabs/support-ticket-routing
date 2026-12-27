@@ -31,6 +31,14 @@ Look at the queue for getting a virtual card. Of 47 automatic assignments, 38 ma
 
 Each destination received just 26 to 47 automatic assignments. Thirteen of the 27 below target would reach it if just one more assignment matched. In a [follow-up calculation](uncertainty.py), spreading the same 109 mismatches randomly across all 2,709 automatic assignments would give about 29 queues below 95% on average. The 27 observed here do not establish persistent differences between queues.
 
+## When two models agree, should you skip review?
+
+In a follow-up, we held the 600 requests where the two predictions differed. That left **122** automatic mismatches. Holding the 600 requests with the narrowest gap between the linear classifier’s first and second choices left **49**. The second rule still routed a lost-card request to the top-up queue. The first sent it for review.
+
+[Inspect ticket 477 and all five categories that got worse](review-budget.ipynb) · [Run the notebook in Google Colab](https://colab.research.google.com/github/emblelabs/support-ticket-routing/blob/main/review-budget.ipynb)
+
+This exploratory comparison ranks a complete batch. It uses the same public predictions as the table above, with a different rule for choosing the review queue. Both methods draw on the same training examples and features. A reviewer’s decision remains unknown.
+
 ## How to use this when choosing a team
 
 1. **Start with your current help desk.** Run the same held-back requests through its routing rules. Count automatic matches, mismatches and requests sent for review separately.
