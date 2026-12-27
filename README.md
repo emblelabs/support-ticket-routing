@@ -25,6 +25,12 @@ Suppose you want no more than 50 automatic mismatches in this batch. At the 95% 
 
 A higher target changed **which requests** landed on the desk. Moving the classifier from 95% to 98% shifted another 313 to review. Of those, 70 previously disagreed with their label and 243 already matched it. How well people would handle them remains unknown.
 
+## Would 20 clean tickets persuade you?
+
+After excluding seven automatic assignments whose text appeared in training, 109 of 2,702 assignments still differed from their reference labels. A random check of 20 would miss all 109 about **44% of the time**. Even checking the 29 tickets left in a budget of 400 reviews would miss all 109 about 30% of the time.
+
+[Draw a sample and plan the review](sampling/README.md) · [Run the calculation in Colab](https://colab.research.google.com/github/emblelabs/support-ticket-routing/blob/main/sampling/sample-size.ipynb)
+
 ## Where did the 109 mismatches go?
 
 ![At the 95% calibration target, 27 of 77 destination queues fell below 95% agreement in the linear classifier test. Fifty reached or exceeded it.](routing.png)
