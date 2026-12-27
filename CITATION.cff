@@ -6,7 +6,8 @@ authors:
 title: "Support ticket routing with human review on BANKING77"
 version: "1"
 date-released: "2026-12-27"
-url: "https://github.com/emblelabs/support-ticket-routing"
+url: "https://emblelabs.com/enterprise-ai-agents#ticket-routing"
+repository: "https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review"
 repository-code: "https://github.com/emblelabs/support-ticket-routing"
 abstract: "Emble Labs compares a closest-example router with a linear classifier across 3,080 public BANKING77 requests, 77 destinations and three calibration targets plus a route-all baseline. The results include automatic mismatches and review workload."
 keywords:
@@ -15,3 +16,26 @@ keywords:
   - BANKING77
   - workflow automation
   - human review
+references:
+  - type: data
+    title: "BANKING77"
+    authors:
+      - name: "PolyAI"
+    url: "https://huggingface.co/datasets/PolyAI/banking77"
+    repository-code: "https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data"
+  - type: conference-paper
+    title: "Efficient Intent Detection with Dual Sentence Encoders"
+    authors:
+      - family-names: "Casanueva"
+        given-names: "Iñigo"
+      - family-names: "Temčinas"
+        given-names: "Tadas"
+      - family-names: "Gerz"
+        given-names: "Daniela"
+      - family-names: "Henderson"
+        given-names: "Matthew"
+      - family-names: "Vulić"
+        given-names: "Ivan"
+    year: 2020
+    doi: "10.18653/v1/2020.nlp4convai-1.5"
+    url: "https://aclanthology.org/2020.nlp4convai-1.5/"
