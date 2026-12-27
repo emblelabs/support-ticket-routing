@@ -4,7 +4,7 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) tested two ways of routing **3,080 English support requests** from [PolyAI’s BANKING77 benchmark](https://huggingface.co/datasets/PolyAI/banking77). The linear classifier matched **2,600 of 2,709** automatic assignments (95.98%). It sent **371** other requests for review. Counting only the percentage leaves out those 371 requests and the **109** automatic assignments that disagreed with the reference label.
 
-[Download the counts](results/summary.csv) · [Inspect all 77 queues](results/queues.csv) · [Check a decision](results/decisions.csv) · [Run the test](#run-the-test)
+[Download the Excel comparison](https://github.com/emblelabs/support-ticket-routing/raw/refs/heads/main/ticket-routing-review.xlsx) · [Open the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review) · [Download the counts](results/summary.csv) · [Inspect all 77 queues](results/queues.csv) · [Check a decision](results/decisions.csv) · [Run the test](#run-the-test)
 
 ## If the team can review 400 requests
 
@@ -38,6 +38,20 @@ Each destination received just 26 to 47 automatic assignments. Thirteen of the 2
 3. **Open one disputed request.** Can the reviewer see the message and the proposed change? In a [separate LangGraph exercise](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test), an agent proposed a building pass when the sender wanted a booklet delivered elsewhere. Queue assignment alone cannot authorize an account change.
 
 If routing is the entire job and the existing desk meets both limits, keep it. When approval requires evidence from another system, [compare how each team handles the write and the retry](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Emble Labs develops custom AI workflows. This experiment compares public methods, with no customer deployments or vendor rankings.
+
+## Compare your own help desk and two providers
+
+In the [workbook](ticket-routing-review.xlsx), change the two limits on **Benchmark**. The results come from the same eight settings above. A system that sends everything to staff can meet the error limit without automating anything. Check the number of automatic assignments as well.
+
+On **Pilot**, choose a fresh batch from your own queue. Agree on the correct destination for each request before showing the batch to providers. Ask your current help desk and each provider to route exactly the same requests. Record three totals for each team, the automatic matches, automatic mismatches and requests held for review. The workbook checks that all three add up. All edits stay in your copy. You never need to enter ticket text or personal details.
+
+The workbook works offline. To reproduce it, use Python 3.12 with XlsxWriter 3.2.9 and the rsvg-convert command. The optional test needs openpyxl 3.1.5 and LibreOffice with soffice on the path. The generator verifies the hashes of both the [company wordmark](https://emblelabs.com/assets/emblelabs-breaker.svg) and the summary before writing a fresh copy. Run the commands in a clean checkout.
+
+```sh
+curl -fsSL https://emblelabs.com/assets/emblelabs-breaker.svg -o emblelabs-breaker.svg
+python3 build_workbook.py results/summary.csv emblelabs-breaker.svg
+python3 check_workbook.py
+```
 
 ## Run the test
 
