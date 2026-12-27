@@ -57,6 +57,8 @@ If routing is the entire job and the existing desk meets both limits, keep it. W
 
 ## Compare your own help desk and two providers
 
+**Did the new router break anything the old one handled?** Our [paired audit](sampling/paired.md) found 102 new automatic mismatches. Only two were previously correct. The other 100 had gone to review. Use the [offline comparison](skills/ticket-routing-audit/SKILL.md) to check both sets by ticket ID.
+
 In the [workbook](ticket-routing-review.xlsx), change the two limits on **Benchmark**. The results come from the same eight settings above. A system that sends everything to staff can meet the error limit without automating anything. Check the number of automatic assignments as well.
 
 On **Pilot**, choose a fresh batch from your own queue. Agree on the correct destination for each request before showing the batch to providers. Ask your current help desk and each provider to route exactly the same requests. Record three totals for each team, the automatic matches, automatic mismatches and requests held for review. The workbook checks that all three add up. All edits stay in your copy. You never need to enter ticket text or personal details.
