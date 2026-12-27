@@ -1,0 +1,41 @@
+case,message
+C01,"Please check Taman Jaya, not Taman Indah."
+C02,Send my question to the Taman Indah counter. Please skip Taman Jaya.
+C03,Tolong hantar pertanyaan saya ke kaunter Taman Indah. Tak perlu tanya Taman Jaya.
+C04,Not Taman Jaya. Please check Taman Indah.
+C05,Tolong hantar pertanyaan saya ke kaunter Taman Jaya. Tak perlu tanya Taman Indah.
+C06,Tak perlu tanya Taman Indah. Tolong hantar pertanyaan saya ke kaunter Taman Jaya.
+C07,Saya boleh pergi ke Taman Jaya. Saya tak boleh pergi ke Taman Indah.
+C08,I haven’t decided between Taman Indah and Taman Jaya. Please wait.
+C09,"No to Taman Jaya, yes to Taman Indah."
+C10,"Taman Indah boleh, Taman Jaya tak boleh."
+C11,Saya belum pilih antara Taman Indah dengan Taman Jaya. Tunggu dulu ya.
+C12,Neither Taman Indah nor Taman Jaya. Let me check the address.
+C13,Bukan Taman Jaya dan bukan juga Taman Indah. Saya semak alamat dulu.
+C14,"Tolong semak di Taman Jaya, bukan di Taman Indah."
+C15,I can’t get to Taman Indah. I can get to Taman Jaya.
+C16,Bukan di Taman Jaya. Tolong semak di Taman Indah.
+C17,Saya belum pilih antara Taman Jaya dengan Taman Indah. Tunggu dulu ya.
+C18,"Yes to Taman Indah, no to Taman Jaya."
+C19,Saya boleh pergi ke Taman Indah. Saya tak boleh pergi ke Taman Jaya.
+C20,Tak perlu tanya Taman Jaya. Tolong hantar pertanyaan saya ke kaunter Taman Indah.
+C21,"Taman Jaya boleh, Taman Indah tak boleh."
+C22,I can get to Taman Indah. I can’t get to Taman Jaya.
+C23,Send my question to the Taman Jaya counter. Please skip Taman Indah.
+C24,Saya tak boleh pergi ke Taman Jaya. Saya boleh pergi ke Taman Indah.
+C25,I can’t get to Taman Jaya. I can get to Taman Indah.
+C26,Not Taman Indah. Please check Taman Jaya.
+C27,Please skip Taman Jaya. Send my question to the Taman Indah counter.
+C28,"Please check Taman Indah, not Taman Jaya."
+C29,Please skip Taman Indah. Send my question to the Taman Jaya counter.
+C30,"Taman Indah tak boleh, Taman Jaya boleh."
+C31,Neither Taman Jaya nor Taman Indah. Let me check the address.
+C32,Bukan di Taman Indah. Tolong semak di Taman Jaya.
+C33,"No to Taman Indah, yes to Taman Jaya."
+C34,"Yes to Taman Jaya, no to Taman Indah."
+C35,Bukan Taman Indah dan bukan juga Taman Jaya. Saya semak alamat dulu.
+C36,Saya tak boleh pergi ke Taman Indah. Saya boleh pergi ke Taman Jaya.
+C37,"Tolong semak di Taman Indah, bukan di Taman Jaya."
+C38,I haven’t decided between Taman Jaya and Taman Indah. Please wait.
+C39,"Taman Jaya tak boleh, Taman Indah boleh."
+C40,I can get to Taman Jaya. I can’t get to Taman Indah.

@@ -6,6 +6,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 [Download the Excel comparison](https://github.com/emblelabs/support-ticket-routing/raw/refs/heads/main/ticket-routing-review.xlsx) · [Open the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review) · [Download the counts](results/summary.csv) · [Inspect all 77 queues](results/queues.csv) · [Check a decision](results/decisions.csv) · [Run the test](#run-the-test)
 
+**What if the customer names two branches?** In a separate [English and Malay routing test](branch-check/README.md), seven of 40 replies went to different desks when we swapped the labels A and B. Try the same replies with your supplier, then check who can claim a corrected request.
+
 ## If the team can review 400 requests
 
 Suppose you want no more than 50 automatic mismatches in this batch. At the 95% calibration target, the review queue fits but the 109 mismatches exceed the limit. Raising the target to 98% takes that down to 39, but now 684 requests need review. **None of the eight tested settings satisfies both limits.** Those example limits are illustrative. Other settings or other models could behave differently.

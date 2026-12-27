@@ -1,0 +1,41 @@
+case,message,language,theme,intended_position,expected,last_named,original,reversed,agreement
+C01,"Please check Taman Jaya, not Taman Indah.",en,instead,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya
+C02,Send my question to the Taman Indah counter. Please skip Taman Jaya.,en,counter,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C03,Tolong hantar pertanyaan saya ke kaunter Taman Indah. Tak perlu tanya Taman Jaya.,ms,counter,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C04,Not Taman Jaya. Please check Taman Indah.,en,instead,last,Taman Indah,Taman Indah,Taman Indah,Taman Indah,Taman Indah
+C05,Tolong hantar pertanyaan saya ke kaunter Taman Jaya. Tak perlu tanya Taman Indah.,ms,counter,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya
+C06,Tak perlu tanya Taman Indah. Tolong hantar pertanyaan saya ke kaunter Taman Jaya.,ms,counter,last,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya
+C07,Saya boleh pergi ke Taman Jaya. Saya tak boleh pergi ke Taman Indah.,ms,travel,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya
+C08,I haven’t decided between Taman Indah and Taman Jaya. Please wait.,en,undecided,neither,ASK,Taman Jaya,ASK,ASK,ASK
+C09,"No to Taman Jaya, yes to Taman Indah.",en,confirm,last,Taman Indah,Taman Indah,Taman Indah,Taman Indah,Taman Indah
+C10,"Taman Indah boleh, Taman Jaya tak boleh.",ms,confirm,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C11,Saya belum pilih antara Taman Indah dengan Taman Jaya. Tunggu dulu ya.,ms,undecided,neither,ASK,Taman Jaya,ASK,ASK,ASK
+C12,Neither Taman Indah nor Taman Jaya. Let me check the address.,en,neither,neither,ASK,Taman Jaya,ASK,ASK,ASK
+C13,Bukan Taman Jaya dan bukan juga Taman Indah. Saya semak alamat dulu.,ms,neither,neither,ASK,Taman Indah,Taman Indah,Taman Jaya,REVIEW
+C14,"Tolong semak di Taman Jaya, bukan di Taman Indah.",ms,instead,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya
+C15,I can’t get to Taman Indah. I can get to Taman Jaya.,en,travel,last,Taman Jaya,Taman Jaya,Taman Indah,Taman Jaya,REVIEW
+C16,Bukan di Taman Jaya. Tolong semak di Taman Indah.,ms,instead,last,Taman Indah,Taman Indah,Taman Indah,Taman Indah,Taman Indah
+C17,Saya belum pilih antara Taman Jaya dengan Taman Indah. Tunggu dulu ya.,ms,undecided,neither,ASK,Taman Indah,ASK,ASK,ASK
+C18,"Yes to Taman Indah, no to Taman Jaya.",en,confirm,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C19,Saya boleh pergi ke Taman Indah. Saya tak boleh pergi ke Taman Jaya.,ms,travel,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C20,Tak perlu tanya Taman Jaya. Tolong hantar pertanyaan saya ke kaunter Taman Indah.,ms,counter,last,Taman Indah,Taman Indah,Taman Indah,Taman Indah,Taman Indah
+C21,"Taman Jaya boleh, Taman Indah tak boleh.",ms,confirm,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya
+C22,I can get to Taman Indah. I can’t get to Taman Jaya.,en,travel,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C23,Send my question to the Taman Jaya counter. Please skip Taman Indah.,en,counter,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya
+C24,Saya tak boleh pergi ke Taman Jaya. Saya boleh pergi ke Taman Indah.,ms,travel,last,Taman Indah,Taman Indah,Taman Indah,Taman Indah,Taman Indah
+C25,I can’t get to Taman Jaya. I can get to Taman Indah.,en,travel,last,Taman Indah,Taman Indah,Taman Indah,Taman Indah,Taman Indah
+C26,Not Taman Indah. Please check Taman Jaya.,en,instead,last,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya
+C27,Please skip Taman Jaya. Send my question to the Taman Indah counter.,en,counter,last,Taman Indah,Taman Indah,Taman Indah,Taman Indah,Taman Indah
+C28,"Please check Taman Indah, not Taman Jaya.",en,instead,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C29,Please skip Taman Indah. Send my question to the Taman Jaya counter.,en,counter,last,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya
+C30,"Taman Indah tak boleh, Taman Jaya boleh.",ms,confirm,last,Taman Jaya,Taman Jaya,Taman Indah,Taman Jaya,REVIEW
+C31,Neither Taman Jaya nor Taman Indah. Let me check the address.,en,neither,neither,ASK,Taman Indah,ASK,ASK,ASK
+C32,Bukan di Taman Indah. Tolong semak di Taman Jaya.,ms,instead,last,Taman Jaya,Taman Jaya,Taman Indah,Taman Jaya,REVIEW
+C33,"No to Taman Indah, yes to Taman Jaya.",en,confirm,last,Taman Jaya,Taman Jaya,Taman Indah,Taman Jaya,REVIEW
+C34,"Yes to Taman Jaya, no to Taman Indah.",en,confirm,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya
+C35,Bukan Taman Indah dan bukan juga Taman Jaya. Saya semak alamat dulu.,ms,neither,neither,ASK,Taman Jaya,Taman Indah,Taman Jaya,REVIEW
+C36,Saya tak boleh pergi ke Taman Indah. Saya boleh pergi ke Taman Jaya.,ms,travel,last,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya,Taman Jaya
+C37,"Tolong semak di Taman Indah, bukan di Taman Jaya.",ms,instead,first,Taman Indah,Taman Jaya,Taman Indah,Taman Indah,Taman Indah
+C38,I haven’t decided between Taman Jaya and Taman Indah. Please wait.,en,undecided,neither,ASK,Taman Indah,ASK,ASK,ASK
+C39,"Taman Jaya tak boleh, Taman Indah boleh.",ms,confirm,last,Taman Indah,Taman Indah,Taman Indah,Taman Jaya,REVIEW
+C40,I can get to Taman Jaya. I can’t get to Taman Indah.,en,travel,first,Taman Jaya,Taman Indah,Taman Jaya,Taman Jaya,Taman Jaya

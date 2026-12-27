@@ -1,0 +1,79 @@
+policy,scenario,origin,action,submitted_branch,submitted_revision,worker,changed,request_id,item,branch,revision,owner,claimed_at_branch,claimed_revision
+ticket,switch,Taman Jaya,open,Taman Jaya,,,1,switch-ticket-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket,switch,Taman Jaya,correct,Taman Indah,1,,1,switch-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket,switch,Taman Jaya,late-claim,Taman Jaya,1,A,1,switch-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,A,Taman Jaya,1
+ticket,switch,Taman Indah,open,Taman Indah,,,1,switch-ticket-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket,switch,Taman Indah,correct,Taman Jaya,1,,1,switch-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket,switch,Taman Indah,late-claim,Taman Indah,1,A,1,switch-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,A,Taman Indah,1
+ticket+branch,switch,Taman Jaya,open,Taman Jaya,,,1,switch-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket+branch,switch,Taman Jaya,correct,Taman Indah,1,,1,switch-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch,switch,Taman Jaya,late-claim,Taman Jaya,1,A,0,switch-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch,switch,Taman Indah,open,Taman Indah,,,1,switch-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket+branch,switch,Taman Indah,correct,Taman Jaya,1,,1,switch-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket+branch,switch,Taman Indah,late-claim,Taman Indah,1,A,0,switch-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket+branch+revision,switch,Taman Jaya,open,Taman Jaya,,,1,switch-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket+branch+revision,switch,Taman Jaya,correct,Taman Indah,1,,1,switch-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch+revision,switch,Taman Jaya,late-claim,Taman Jaya,1,A,0,switch-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch+revision,switch,Taman Indah,open,Taman Indah,,,1,switch-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket+branch+revision,switch,Taman Indah,correct,Taman Jaya,1,,1,switch-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket+branch+revision,switch,Taman Indah,late-claim,Taman Indah,1,A,0,switch-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket,switch-back,Taman Jaya,open,Taman Jaya,,,1,switch-back-ticket-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket,switch-back,Taman Jaya,correct,Taman Indah,1,,1,switch-back-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket,switch-back,Taman Jaya,correct,Taman Jaya,2,,1,switch-back-ticket-0,"Waterproof plasters, 20 per pack",Taman Jaya,3,,,
+ticket,switch-back,Taman Jaya,late-claim,Taman Jaya,1,A,1,switch-back-ticket-0,"Waterproof plasters, 20 per pack",Taman Jaya,3,A,Taman Jaya,1
+ticket,switch-back,Taman Indah,open,Taman Indah,,,1,switch-back-ticket-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket,switch-back,Taman Indah,correct,Taman Jaya,1,,1,switch-back-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket,switch-back,Taman Indah,correct,Taman Indah,2,,1,switch-back-ticket-1,"Waterproof plasters, 20 per pack",Taman Indah,3,,,
+ticket,switch-back,Taman Indah,late-claim,Taman Indah,1,A,1,switch-back-ticket-1,"Waterproof plasters, 20 per pack",Taman Indah,3,A,Taman Indah,1
+ticket+branch,switch-back,Taman Jaya,open,Taman Jaya,,,1,switch-back-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket+branch,switch-back,Taman Jaya,correct,Taman Indah,1,,1,switch-back-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch,switch-back,Taman Jaya,correct,Taman Jaya,2,,1,switch-back-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Jaya,3,,,
+ticket+branch,switch-back,Taman Jaya,late-claim,Taman Jaya,1,A,1,switch-back-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Jaya,3,A,Taman Jaya,1
+ticket+branch,switch-back,Taman Indah,open,Taman Indah,,,1,switch-back-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket+branch,switch-back,Taman Indah,correct,Taman Jaya,1,,1,switch-back-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket+branch,switch-back,Taman Indah,correct,Taman Indah,2,,1,switch-back-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Indah,3,,,
+ticket+branch,switch-back,Taman Indah,late-claim,Taman Indah,1,A,1,switch-back-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Indah,3,A,Taman Indah,1
+ticket+branch+revision,switch-back,Taman Jaya,open,Taman Jaya,,,1,switch-back-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket+branch+revision,switch-back,Taman Jaya,correct,Taman Indah,1,,1,switch-back-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch+revision,switch-back,Taman Jaya,correct,Taman Jaya,2,,1,switch-back-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Jaya,3,,,
+ticket+branch+revision,switch-back,Taman Jaya,late-claim,Taman Jaya,1,A,0,switch-back-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Jaya,3,,,
+ticket+branch+revision,switch-back,Taman Indah,open,Taman Indah,,,1,switch-back-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket+branch+revision,switch-back,Taman Indah,correct,Taman Jaya,1,,1,switch-back-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket+branch+revision,switch-back,Taman Indah,correct,Taman Indah,2,,1,switch-back-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Indah,3,,,
+ticket+branch+revision,switch-back,Taman Indah,late-claim,Taman Indah,1,A,0,switch-back-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Indah,3,,,
+ticket,race,Taman Jaya,open,Taman Jaya,,,1,race-ticket-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket,race,Taman Jaya,correct,Taman Indah,1,,1,race-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket,race,Taman Jaya,race,Taman Indah,2,A,0,race-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket,race,Taman Jaya,race,Taman Indah,2,B,1,race-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket,race,Taman Jaya,retry-claim,Taman Indah,2,B,0,race-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket,race,Taman Jaya,retry-open,Taman Jaya,,,0,race-ticket-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket,race,Taman Indah,open,Taman Indah,,,1,race-ticket-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket,race,Taman Indah,correct,Taman Jaya,1,,1,race-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket,race,Taman Indah,race,Taman Jaya,2,A,0,race-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket,race,Taman Indah,race,Taman Jaya,2,B,1,race-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket,race,Taman Indah,retry-claim,Taman Jaya,2,B,0,race-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket,race,Taman Indah,retry-open,Taman Indah,,,0,race-ticket-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch,race,Taman Jaya,open,Taman Jaya,,,1,race-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket+branch,race,Taman Jaya,correct,Taman Indah,1,,1,race-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch,race,Taman Jaya,race,Taman Indah,2,A,0,race-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch,race,Taman Jaya,race,Taman Indah,2,B,1,race-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch,race,Taman Jaya,retry-claim,Taman Indah,2,B,0,race-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch,race,Taman Jaya,retry-open,Taman Jaya,,,0,race-ticket+branch-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch,race,Taman Indah,open,Taman Indah,,,1,race-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket+branch,race,Taman Indah,correct,Taman Jaya,1,,1,race-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket+branch,race,Taman Indah,race,Taman Jaya,2,A,0,race-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch,race,Taman Indah,race,Taman Jaya,2,B,1,race-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch,race,Taman Indah,retry-claim,Taman Jaya,2,B,0,race-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch,race,Taman Indah,retry-open,Taman Indah,,,0,race-ticket+branch-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch+revision,race,Taman Jaya,open,Taman Jaya,,,1,race-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Jaya,1,,,
+ticket+branch+revision,race,Taman Jaya,correct,Taman Indah,1,,1,race-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,,,
+ticket+branch+revision,race,Taman Jaya,race,Taman Indah,2,A,0,race-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch+revision,race,Taman Jaya,race,Taman Indah,2,B,1,race-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch+revision,race,Taman Jaya,retry-claim,Taman Indah,2,B,0,race-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch+revision,race,Taman Jaya,retry-open,Taman Jaya,,,0,race-ticket+branch+revision-0,"Waterproof plasters, 20 per pack",Taman Indah,2,B,Taman Indah,2
+ticket+branch+revision,race,Taman Indah,open,Taman Indah,,,1,race-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Indah,1,,,
+ticket+branch+revision,race,Taman Indah,correct,Taman Jaya,1,,1,race-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,,,
+ticket+branch+revision,race,Taman Indah,race,Taman Jaya,2,A,0,race-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch+revision,race,Taman Indah,race,Taman Jaya,2,B,1,race-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch+revision,race,Taman Indah,retry-claim,Taman Jaya,2,B,0,race-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2
+ticket+branch+revision,race,Taman Indah,retry-open,Taman Indah,,,0,race-ticket+branch+revision-1,"Waterproof plasters, 20 per pack",Taman Jaya,2,B,Taman Jaya,2

@@ -1,0 +1,9 @@
+switch / ticket accepted 2/2 stale offers
+switch / ticket+branch accepted 0/2 stale offers
+switch / ticket+branch+revision accepted 0/2 stale offers
+switch-back / ticket accepted 2/2 stale offers
+switch-back / ticket+branch accepted 2/2 stale offers
+switch-back / ticket+branch+revision accepted 0/2 stale offers
+6/6 races had exactly one successful claim
+retry-claim changed 0/6 tickets
+retry-open changed 0/6 tickets

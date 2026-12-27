@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "last_named",
+    "correct": 16,
+    "wrong": 16,
+    "withheld": 0,
+    "unresolved_assigned": 8,
+    "unresolved_held": 0,
+    "unknown": 0,
+    "pairs_correct": 0
+  },
+  {
+    "rule": "original",
+    "correct": 28,
+    "wrong": 4,
+    "withheld": 0,
+    "unresolved_assigned": 2,
+    "unresolved_held": 6,
+    "unknown": 0,
+    "pairs_correct": 12
+  },
+  {
+    "rule": "reversed",
+    "correct": 31,
+    "wrong": 1,
+    "withheld": 0,
+    "unresolved_assigned": 2,
+    "unresolved_held": 6,
+    "unknown": 0,
+    "pairs_correct": 15
+  },
+  {
+    "rule": "agreement",
+    "correct": 27,
+    "wrong": 0,
+    "withheld": 5,
+    "unresolved_assigned": 0,
+    "unresolved_held": 8,
+    "unknown": 0,
+    "pairs_correct": 11
+  }
+]
