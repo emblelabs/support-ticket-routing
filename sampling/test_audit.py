@@ -31,6 +31,21 @@ class SampleTest(unittest.TestCase):
             self.assertGreaterEqual(audit.detect(n, 109, 72), Fraction(19, 20))
         self.assertAlmostEqual(float(1 - audit.detect(2702, 109, 20)), 0.43757586701576)
 
+    def test_remaining_checks_and_lost_cards(self):
+        source = Path(__file__).resolve().parent.parent / "results" / "decisions.csv"
+        pool = [r for r in audit.routing_rows(source.read_bytes())
+                if r["action"] == "route" and r["seen_in_training"] == "0"]
+        lost = {int(r["test_row"]) for r in pool
+                if r["reference"] == "lost_or_stolen_card" and r["proposed"] != r["reference"]}
+        self.assertEqual(lost, {468, 477})
+        n = len(pool)
+        first = audit.detect(n, 109, 20)
+        full = audit.detect(n, 109, 29)
+        extra = audit.detect(n - 20, 109, 9)
+        self.assertEqual(first + (1 - first) * extra, full)
+        self.assertEqual(f"{float(extra):.2%}", "31.20%")
+        self.assertEqual(f"{float(audit.detect(n, len(lost), 29)):.2%}", "2.14%")
+
     def test_limits(self):
         self.assertEqual(audit.minimum_sample(100, 1, 0.95), 95)
         self.assertEqual(audit.minimum_sample(100, 1, 1), 100)

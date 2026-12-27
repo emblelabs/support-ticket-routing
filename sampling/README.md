@@ -21,6 +21,14 @@ Suppose your team has time to handle 400 requests. The classifier has already se
 
 These are calculated probabilities for a fixed set of 2,702 assignments. The table assumes that a reviewer spots every disagreement in the sample. The denominator comes from our [linear classifier at the 95% calibration setting](../PROTOCOL.md). Of 3,080 requests, 2,709 were assigned automatically. We removed seven whose normalized text appeared in training. That left 109 mismatches among 2,702 assignments. The 95% detection goal in the table is a separate choice.
 
+## What can the last nine checks miss?
+
+Given 20 clean checks, the last nine have a **31.20%** chance of catching a mismatch. But a team worried specifically about lost cards has a different problem. Only two of the automatic assignments with a lost-card reference went elsewhere. Across all random samples of 29, just **2.14%** would include either one.
+
+[Replay 50,000 inspections on the actual ticket IDs](inspection-replay.ipynb) · [Run the replay in Colab](https://colab.research.google.com/github/emblelabs/support-ticket-routing/blob/main/sampling/inspection-replay.ipynb)
+
+To find those two decisions yourself, filter by the reference label `lost_or_stolen_card`. Look for rows 468 and 477. Filtering on the queue that received the tickets would hide both of them.
+
 ## What to ask each provider
 
 1. **Who selects the tickets?** Have the buyer freeze the batch and pick uniformly at random without repeating a ticket. A supplier’s handpicked demonstration has no calculable detection probability from this table.
