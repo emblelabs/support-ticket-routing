@@ -1,0 +1,78 @@
+# Support ticket routing with human review
+
+A provider says its ticket router gets 96% right. How big a review queue does your team need to get that number?
+
+[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral) tested two ways of routing **3,080 English support requests** from [PolyAI’s BANKING77 benchmark](https://huggingface.co/datasets/PolyAI/banking77). The linear classifier matched **2,600 of 2,709** automatic assignments (95.98%). It sent **371** other requests for review. Counting only the percentage leaves out those 371 requests and the **109** automatic assignments that disagreed with the reference label.
+
+[Download the counts](results/summary.csv) · [Inspect all 77 queues](results/queues.csv) · [Check a decision](results/decisions.csv) · [Run the test](#run-the-test)
+
+## If the team can review 400 requests
+
+Suppose you want no more than 50 automatic mismatches in this batch. At the 95% calibration target, the review queue fits but the 109 mismatches exceed the limit. Raising the target to 98% takes that down to 39, but now 684 requests need review. **None of the eight tested settings satisfies both limits.** Those example limits are illustrative. Other settings or other models could behave differently.
+
+| Method | Calibration target | Automatic assignments | Sent to review | Automatic mismatches | Match among automatic assignments |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Closest training example | Route all | 3,080 | 0 | 663 | 78.47% |
+| Closest training example | 90% | 1,405 | 1,675 | 153 | 89.11% |
+| Closest training example | 95% | 441 | 2,639 | 26 | 94.10% |
+| Closest training example | 98% | 0 | 3,080 | 0 | Undefined |
+| Linear classifier | Route all | 3,080 | 0 | 292 | 90.52% |
+| Linear classifier | 90% | 3,054 | 26 | 273 | 91.06% |
+| Linear classifier | 95% | 2,709 | 371 | 109 | 95.98% |
+| Linear classifier | 98% | 2,396 | 684 | 39 | 98.37% |
+
+A higher target changed **which requests** landed on the desk. Moving the classifier from 95% to 98% shifted another 313 to review. Of those, 70 previously disagreed with their label and 243 already matched it. How well people would handle them remains unknown.
+
+## Where did the 109 mismatches go?
+
+![At the 95% calibration target, 27 of 77 destination queues fell below 95% agreement in the linear classifier test. Fifty reached or exceeded it.](routing.png)
+
+Look at the queue for getting a virtual card. Of 47 automatic assignments, 38 matched. Of the nine others, six had a label about disposable cards. Ask the provider to show those boundaries in your own queue definitions. Two of the 40 requests labeled for this destination went to review.
+
+Each destination received just 26 to 47 automatic assignments. Thirteen of the 27 below target would reach it if just one more assignment matched. In a [follow-up calculation](uncertainty.py), spreading the same 109 mismatches randomly across all 2,709 automatic assignments would give about 29 queues below 95% on average. The 27 observed here do not establish persistent differences between queues.
+
+## How to use this when choosing a team
+
+1. **Start with your current help desk.** Run the same held-back requests through its routing rules. Count automatic matches, mismatches and requests sent for review separately.
+2. **Give every candidate a review budget.** Set the allowable errors and the number of requests your staff can check before showing the answers. Ask how many requests the proposed rule would divert to people at your busiest hour.
+3. **Open one disputed request.** Can the reviewer see the message and the proposed change? In a [separate LangGraph exercise](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test), an agent proposed a building pass when the sender wanted a booklet delivered elsewhere. Queue assignment alone cannot authorize an account change.
+
+If routing is the entire job and the existing desk meets both limits, keep it. When approval requires evidence from another system, [compare how each team handles the write and the retry](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Emble Labs develops custom AI workflows. This experiment compares public methods, with no customer deployments or vendor rankings.
+
+## Run the test
+
+To verify both sets of predictions against the tables, use Python 3.10+ and the standard library. Run these checks in a downloaded copy of the repository.
+
+```sh
+python3 check_results.py
+python3 uncertainty.py
+```
+
+To refit, use Python 3.12 and a fresh virtual environment. The first run fetches three digest-checked files from the original data repository. Pass no flags to use the local copies afterwards. Predictions, source text and labels stay on your machine during fitting.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python evaluate.py --fetch
+python check_results.py replay
+diff -ru results replay
+```
+
+We used Python 3.12.14 on Apple silicon. Scores can differ slightly across numerical libraries. No hosted models, API keys or contacts with real customers are involved.
+
+## How the test works
+
+We split the 10,003 training examples by normalized text into 7,958 for fitting and 2,045 for choosing thresholds. The [protocol](PROTOCOL.md) describes the split and scoring rule. Both methods used the same words and character fragments. We compared finding the nearest example to training a linear support vector classifier. For each target we chose the setting that routed the most calibration examples while meeting the target with at least 100 automatic decisions. No closest-example setting qualified at 98%.
+
+We then applied the settings without adjustment to the official 3,080 test examples. The target describes the calibration set. It cannot guarantee performance on new messages. Excluding seven test messages also present in the training split after lowercasing and normalizing whitespace gave 2,593 matches among 2,702 automatic assignments (95.97%) for the classifier’s 95% setting.
+
+* **summary.csv** lists each method, calibration target and cutoff for calibration, test and the overlap check. A blank cutoff means all requests go to review. A blank match rate means no automatic assignments.
+* **decisions.csv** has one row per test request per method. The one-based row number follows the original test CSV without its header. Use the supplied action for the 95% target, or compare the score to another cutoff for the same method. Neither score is a probability. Only labels and derived results are included here.
+* **queues.csv** covers the 95% setting. Read “matched” over “routed_here” for the destination’s match rate. “Expected” counts requests with that reference label, including those routed elsewhere or sent for review. No destination in the closest-example method had 20 automatic assignments at that setting.
+
+## Source and limits
+
+[PolyAI BANKING77](https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data) by Iñigo Casanueva, Tadas Temčinas, Daniela Gerz, Matthew Henderson and Ivan Vulić, [Efficient Intent Detection with Dual Sentence Encoders](https://arxiv.org/abs/2003.04807), 2020. The [dataset card](https://huggingface.co/datasets/PolyAI/banking77) specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Emble Labs added predictions, routing decisions, a separate calibration split and summaries on 27 December 2026. We used the original reference labels unchanged.
+
+The test contains 40 examples of every intent. Operational volumes are unlikely to be balanced. Some labels may be ambiguous or incorrect, as [Ying and Thomas (2022)](https://aclanthology.org/2022.insights-1.19/) discuss. The experiment measures label agreement. It cannot show customer outcomes, reviewer accuracy, savings, or the suitability of unattended financial actions. The original authors have not endorsed these findings.

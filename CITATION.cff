@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this evaluation and the original PolyAI BANKING77 dataset credited in README.md."
+type: dataset
+authors:
+  - name: "Emble Labs"
+title: "Support ticket routing with human review on BANKING77"
+version: "1"
+date-released: "2026-12-27"
+url: "https://github.com/emblelabs/support-ticket-routing"
+repository-code: "https://github.com/emblelabs/support-ticket-routing"
+abstract: "Emble Labs compares a closest-example router with a linear classifier across 3,080 public BANKING77 requests, 77 destinations and three calibration targets plus a route-all baseline. The results include automatic mismatches and review workload."
+keywords:
+  - ticket routing
+  - intent classification
+  - BANKING77
+  - workflow automation
+  - human review
