@@ -27,7 +27,7 @@ Given 20 clean checks, the last nine have a **31.20%** chance of catching a mism
 
 [Replay 50,000 inspections on the actual ticket IDs](inspection-replay.ipynb) · [Run the replay in Colab](https://colab.research.google.com/github/emblelabs/support-ticket-routing/blob/main/sampling/inspection-replay.ipynb)
 
-To find those two decisions yourself, filter by the reference label `lost_or_stolen_card`. Look for rows 468 and 477. Filtering on the queue that received the tickets would hide both of them.
+In [decisions.csv](../results/decisions.csv), select `method = linear`, `action = route` and `seen_in_training = 0`. Filter on `reference = lost_or_stolen_card` to see 32 assignments. Keep the two where `proposed != reference` to isolate test rows 468 and 477. Filtering on the queue that received the tickets would hide both of them.
 
 ## What to ask each provider
 
