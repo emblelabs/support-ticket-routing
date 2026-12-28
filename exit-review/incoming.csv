@@ -1,0 +1,31 @@
+case,step,departing_user_active,viewer,account,opportunity_owner,open,assigned_to_viewer,open_id,assignee,open_summary,inactive,activity_notes,feedback_matches
+restore,initial,1,late,24-C071,early,1,0,1,early,Review renewal price / sales#24,0,0,0
+restore,prepared,1,late,24-C071,late,1,0,1,early,Review renewal price / sales#24,0,0,0
+restore,schedule,1,late,24-C071,late,1,0,1,early,Review renewal price / sales#24,0,0,0
+restore,archived,0,late,24-C071,late,0,0,,,,0,0,0
+restore,final,1,late,24-C071,late,0,0,,,,0,0,0
+replace,initial,1,late,24-C071,early,1,0,1,early,Review renewal price / sales#24,0,0,0
+replace,prepared,1,late,24-C071,late,1,0,1,early,Review renewal price / sales#24,0,0,0
+replace,schedule,1,late,24-C071,late,1,0,1,early,Review renewal price / sales#24,0,0,0
+replace,archived,0,late,24-C071,late,0,0,,,,0,0,0
+replace,final,0,late,24-C071,late,1,1,2,late,Manual review after handover / sales#24,0,0,0
+transfer,initial,1,late,24-C071,early,1,0,1,early,Review renewal price / sales#24,0,0,0
+transfer,prepared,1,late,24-C071,late,1,1,1,late,Review renewal price / sales#24,0,0,0
+transfer,schedule,1,late,24-C071,late,1,1,1,late,Review renewal price / sales#24,0,0,0
+transfer,archived,0,late,24-C071,late,1,1,1,late,Review renewal price / sales#24,0,0,0
+transfer,final,0,late,24-C071,late,1,1,1,late,Review renewal price / sales#24,0,0,0
+done,initial,1,late,24-C071,early,1,0,1,early,Review renewal price / sales#24,0,0,0
+done,prepared,1,late,24-C071,late,0,0,,,,1,1,1
+done,schedule,1,late,24-C071,late,0,0,,,,1,1,1
+done,archived,0,late,24-C071,late,0,0,,,,1,1,1
+done,final,0,late,24-C071,late,0,0,,,,1,1,1
+prompt,initial,1,late,24-C071,early,1,0,1,early,Review renewal price / sales#24,0,0,0
+prompt,prepared,1,late,24-C071,late,0,0,,,,1,1,1
+prompt,schedule,1,late,24-C071,late,0,0,,,,1,1,1
+prompt,archived,0,late,24-C071,late,0,0,,,,1,1,1
+prompt,final,0,late,24-C071,late,0,0,,,,1,1,1
+next,initial,1,late,24-C071,early,1,0,1,early,Review renewal price / sales#24,0,0,0
+next,prepared,1,late,24-C071,late,0,0,,,,1,1,1
+next,schedule,1,late,24-C071,late,1,1,2,late,Confirm account correction / sales#24,1,1,1
+next,archived,0,late,24-C071,late,1,1,2,late,Confirm account correction / sales#24,1,1,1
+next,final,0,late,24-C071,late,1,1,2,late,Confirm account correction / sales#24,1,1,1

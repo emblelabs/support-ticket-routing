@@ -1,0 +1,3 @@
+case,returned_model,view_mode,target_model,lead_id
+prompt,mail.activity,form,crm.lead,2
+next,mail.activity,form,crm.lead,2

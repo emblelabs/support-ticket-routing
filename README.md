@@ -16,6 +16,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 **Who owns the next call?** One retry took the task away from the covering rep. [Compare five Odoo handoffs](shift-review/README.md) that all finished with one task.
 
+**What happens when an Odoo user leaves?** We moved a renewal to the next rep. Archiving the previous user removed the open task. [Compare six handovers and try the offline supplier check](exit-review/README.md).
+
 ## If the team can review 400 requests
 
 [Set your own limits](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-routing) for reviews and misroutes. Then [check how easily a sample of 20 could miss every error](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-sample) in the tickets that bypassed review.

@@ -16,6 +16,8 @@ Emble Labs ran five handoff rules in separate copies of Odoo 19 Community. All f
 
 [Compare the two retries in the reps’ queues](queues.csv#L35-L52) · [See both accounts in every database](saved.csv) · [Inspect the owner check](move.py)
 
+What if the previous rep leaves altogether? [Check which tasks survived archiving an Odoo user](../exit-review/README.md).
+
 ## What to ask a provider to show
 
 Use a fictional renewal. Agree on who should own the opportunity and who should handle the next call. These can be different people.

@@ -21,6 +21,8 @@ In both examples below, the worker stopped after the help desk accepted a warnin
 
 Look at the [comment history](events.csv) before choosing a rule. Ticket 25 took one creation **and an edit**. If you allow exactly one automated write, only 16 of the 25 tickets pass. In a real help desk, someone may have removed text on purpose. Agree on edit permissions first. In this lab only the exact, deliberately shortened test message was eligible for repair.
 
+[Recover the full review queue](../exit-review/desk/README.md) from the saved records. Filtering out blank comments would remove ticket 2 even though the sales task still existed.
+
 ## What to ask an implementation partner
 
 Start with your own help desk. Ask a second person to open a corrected ticket after a restart using ordinary staff access. Can they name the saved task, the approved account, the corrected account and the next action? Inspect both CRM accounts too. Ask to see the same records again after another retry.

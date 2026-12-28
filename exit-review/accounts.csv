@@ -1,0 +1,14 @@
+trial,account,lead_owner,departing_user_active,original_id_rows,task_id,open,task_owner,summary,activity_notes,feedback_matches,outbound
+restore,24-C017,early,1,0,,,,,0,0,0
+restore,24-C071,late,1,0,,,,,0,0,0
+replace,24-C017,early,0,0,,,,,0,0,0
+replace,24-C071,late,0,0,2,1,late,Manual review after handover / sales#24,0,0,0
+transfer,24-C017,early,0,1,,,,,0,0,0
+transfer,24-C071,late,0,1,1,1,late,Review renewal price / sales#24,0,0,0
+done,24-C017,early,0,1,,,,,0,0,0
+done,24-C071,late,0,1,1,0,early,Review renewal price / sales#24,1,1,0
+prompt,24-C017,early,0,1,,,,,0,0,0
+prompt,24-C071,late,0,1,1,0,early,Review renewal price / sales#24,1,1,0
+next,24-C017,early,0,1,,,,,0,0,0
+next,24-C071,late,0,1,1,0,early,Review renewal price / sales#24,1,1,0
+next,24-C071,late,0,1,2,1,late,Confirm account correction / sales#24,1,1,0
