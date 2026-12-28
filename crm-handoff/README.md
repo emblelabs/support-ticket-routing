@@ -6,6 +6,8 @@ A sales rep corrects a customer on a ticket after a timeout. The CRM already has
 
 [Download the offline scorecard](https://github.com/emblelabs/support-ticket-routing/raw/refs/heads/main/crm-handoff/crm-handoff.html) · [Read the saved tasks](final.csv) · [See the ticket warnings](comments.csv) · [Run the audit](#verify-the-results)
 
+[See Emble Labs’ proposed help desk and Odoo CRM pilot](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md) · [Discuss a CRM handoff in 10 minutes](https://emblelabs.com/book?utm_source=github&utm_medium=referral)
+
 ## Two correct counts, one missed correction
 
 Emble Labs connected a private Gitea ticket queue to Odoo 19 CRM in a local lab. We sent every request to Sales and approved one price review on account B. Here are two runs with the same interruption. Odoo saved a task, the connector lost the confirmation and a rep changed B to A before the retry.
@@ -19,7 +21,7 @@ A duplicate counter would give both runs a clean bill of health. Ticket 18 still
 
 ## What if the warning fails?
 
-[See what a second account could read](../warning-recovery/README.md) after stopping the worker before or after it posted. In two cases, a comment survived with just a reference and no instruction for Sales.
+In a [separate test with 25 fictional corrections](../warning-recovery/README.md), we deliberately shortened two warnings. After two retries the rep saw only a reference on [ticket 20](../warning-recovery/views.csv?plain=1#L155). On [ticket 25](../warning-recovery/views.csv?plain=1#L165-L166), the worker [edited the original comment](../warning-recovery/events.csv?plain=1#L41) to restore the instructions. Who may edit a warning in your help desk?
 
 ## What to ask an integration partner
 
@@ -31,7 +33,7 @@ Try the same correction in your existing help desk first. If it preserves the ap
 
 Open the downloaded HTML file in a browser. Enter the final task counts and action for each case, or switch between the four worked examples. Print before reloading. The worksheet runs locally and makes no background requests. The [offline audit skill](../skills/ticket-routing-audit/SKILL.md#check-a-crm-handoff) can also score a [six-row supplier file](../skills/ticket-routing-audit/assets/crm-blank.csv). Use fresh synthetic cases for a real comparison because the answers here are public.
 
-[Emble Labs builds custom AI agents and workflow integrations](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). [Try the support routing calculator](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-routing) or [plan a routing test with our team](https://emblelabs.com/book?utm_source=github&utm_medium=referral).
+[Emble Labs builds custom AI agents and workflow integrations](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose). For queue assignment before the CRM handoff, [try the support routing calculator](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-routing).
 
 ## Four connector rules, six cases each
 

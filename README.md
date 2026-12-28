@@ -8,11 +8,11 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 **Comparing two help desks?** [See how both can make one mistake on different tickets](audit.md) or [download the offline routing and CRM checks (ZIP)](https://emblelabs.com/assets/resources/ticket-routing-audit-d6f58c104666.zip). The examples use fictional records.
 
+**Connecting a help desk to Odoo CRM?** In our [Gitea and Odoo lab test](crm-handoff/README.md), two retries kept the approved task. [Ticket 18](crm-handoff/comments.csv?plain=1#L19) showed no warning. [Ticket 24](crm-handoff/comments.csv?plain=1#L25) told Sales which accounts to check. [Check five tickets from the rep’s side](warning-recovery/README.md) or [see how Emble Labs would pilot the integration](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md).
+
 **What if the customer names two branches?** In a separate [English and Malay routing test](branch-check/README.md), seven of 40 replies went to different desks when we swapped the labels A and B. Try the same replies with your supplier, then check who can claim a corrected request.
 
 **Which branch supplied the price?** [Check the saved Odoo tasks](stock-check/README.md) after a shopper switches branches and the last three packs are reserved. [Baca dalam bahasa Melayu](stock-check/bahasa-melayu.md).
-
-**Which customer got the follow-up?** In a separate [Gitea and Odoo CRM test](crm-handoff/README.md), two retries each left one task on the approved account. Only one warned the rep that the customer on the ticket had changed. [Check five tickets from the rep’s side](warning-recovery/README.md) after stopping the worker that posts the warning.
 
 **Who owns the next call?** One retry took the task away from the covering rep. [Compare five Odoo handoffs](shift-review/README.md) that all finished with one task.
 
@@ -67,7 +67,7 @@ This exploratory comparison ranks a complete batch. It uses the same public pred
 
 4. **Check the saved CRM task.** Change the customer after the first write. [Score the retry on both accounts](crm-handoff/README.md#what-to-ask-an-integration-partner) and look for the warning the rep needs.
 
-If routing is the entire job and the existing desk meets both limits, keep it. When approval requires evidence from another system, [compare how each team handles the write and the retry](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Emble Labs develops custom AI workflows. This experiment compares public methods, with no customer deployments or vendor rankings.
+If routing is the entire job and the existing desk meets both limits, keep it. For a separate approval exercise, [compare two providers on a building pass request](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Emble Labs develops custom AI workflows. This experiment compares public methods, with no customer deployments or vendor rankings.
 
 ## Compare your own help desk and two providers
 
