@@ -14,7 +14,9 @@ Dalam [ujian C03](saved.csv), jawapannya berubah kepada **satu pek pada harga RM
 2. **Tempah semua pek sebelum bertanya lagi.** Dalam ujian F01, pelanggan bertanya dalam bahasa Inggeris, kemudian dalam bahasa Melayu. Rekod Taman Jaya masih menunjukkan tiga pek, tetapi ketiga-tiganya sudah ditempah. Jawapan kedua menerangkan keadaan ini tanpa menyebut harga.
 3. **Putuskan sambungan ke sistem stok.** Dalam ujian F02, pembantu memaklumkan bahawa stok belum dapat disahkan. Apabila sistem gagal memberikan bacaan, jangan beritahu pelanggan bahawa stok sudah habis.
 
-Daripada 40 pertanyaan rekaan dalam bahasa Melayu dan bahasa Inggeris, 27 mendapat harga dan tugasan di cawangan yang betul. Enam lagi memerlukan penjelasan dan tujuh ditahan untuk semakan. **Siapa yang akan menguruskan 13 pertanyaan itu?** Dalam ujian ini, tiada tugasan dicipta untuk kes tersebut.
+Daripada 40 pertanyaan rekaan dalam bahasa Melayu dan bahasa Inggeris, 27 mendapat harga dan tugasan di cawangan yang betul. Enam lagi memerlukan penjelasan dan tujuh ditahan untuk semakan. Dalam ujian pertama, tiada tugasan dicipta bagi 13 pertanyaan ini.
+
+Dalam [ujian kedua](review/README.md), kami menyerahkan tujuh pertanyaan yang perlu disemak kepada seorang staf. Kami dapat membaca ketujuh-tujuh mesej asal melalui [akaun staf tersebut](review/inbox.csv). Enam pertanyaan yang memerlukan penjelasan masih belum mendapat tugasan.
 
 Kami menggunakan keputusan penghalaan yang disimpan, dua senarai harga dan akaun staf ujian dalam Odoo 19. Kami mengesahkan bahawa staf boleh melihat tugasan yang diberikan kepada mereka. Kami tidak menghantar mesej WhatsApp atau mengukur masa respons ahli farmasi.
 

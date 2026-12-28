@@ -17,7 +17,9 @@ We connected [40 saved English and Malay routing decisions](../branch-check/resu
 | 20 English replies | 6 | 8 | 4 | 2 |
 | 20 Malay replies | 6 | 7 | 2 | 5 |
 
-For all 27 resolved requests, the quote, product and assigned desk matched the expected branch. **13 received no quote or staff task.** Five of those shoppers had clearly named a branch. Before rollout, decide who will pick up those requests and how long a shopper can wait. The test stops at the hold.
+For all 27 resolved requests, the quote, product and assigned desk matched the expected branch. **13 received no quote or staff task.** Five of those shoppers had clearly named a branch. That was where our first run stopped.
+
+In a [second Odoo test](review/README.md), we assigned the seven disputed requests to one reviewer. We checked the messages under that staff account. The six requests for clarification stayed separate. A team still needs to decide how long either group can wait.
 
 ## What if the last pack goes while the chat is open?
 

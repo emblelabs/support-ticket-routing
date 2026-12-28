@@ -1,0 +1,21 @@
+theme,expected,position,first_mentioned,en_case,en_decision,en_branch_task,en_review_task,ms_case,ms_decision,ms_branch_task,ms_review_task
+confirm,Taman Indah,first,Taman Indah,C18,Taman Indah,12,,C10,Taman Indah,9,
+confirm,Taman Indah,last,Taman Jaya,C09,Taman Indah,8,,C39,REVIEW,,39
+confirm,Taman Jaya,first,Taman Jaya,C34,Taman Jaya,24,,C21,Taman Jaya,15,
+confirm,Taman Jaya,last,Taman Indah,C33,REVIEW,,37,C30,REVIEW,,35
+counter,Taman Indah,first,Taman Indah,C02,Taman Indah,2,,C03,Taman Indah,3,
+counter,Taman Indah,last,Taman Jaya,C27,Taman Indah,21,,C20,Taman Indah,14,
+counter,Taman Jaya,first,Taman Jaya,C23,Taman Jaya,17,,C05,Taman Jaya,5,
+counter,Taman Jaya,last,Taman Indah,C29,Taman Jaya,23,,C06,Taman Jaya,6,
+instead,Taman Indah,first,Taman Indah,C28,Taman Indah,22,,C37,Taman Indah,26,
+instead,Taman Indah,last,Taman Jaya,C04,Taman Indah,4,,C16,Taman Indah,11,
+instead,Taman Jaya,first,Taman Jaya,C01,Taman Jaya,1,,C14,Taman Jaya,10,
+instead,Taman Jaya,last,Taman Indah,C26,Taman Jaya,20,,C32,REVIEW,,36
+neither,ASK,neither,Taman Indah,C12,ASK,,,C35,REVIEW,,38
+neither,ASK,neither,Taman Jaya,C31,ASK,,,C13,REVIEW,,33
+travel,Taman Indah,first,Taman Indah,C22,Taman Indah,16,,C19,Taman Indah,13,
+travel,Taman Indah,last,Taman Jaya,C25,Taman Indah,19,,C24,Taman Indah,18,
+travel,Taman Jaya,first,Taman Jaya,C40,Taman Jaya,27,,C07,Taman Jaya,7,
+travel,Taman Jaya,last,Taman Indah,C15,REVIEW,,34,C36,Taman Jaya,25,
+undecided,ASK,neither,Taman Indah,C08,ASK,,,C11,ASK,,
+undecided,ASK,neither,Taman Jaya,C38,ASK,,,C17,ASK,,

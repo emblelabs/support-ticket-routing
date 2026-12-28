@@ -33,6 +33,14 @@ This exercise uses two fictional branches, repeated sentence patterns and one sm
 
 In a [follow-up with Odoo Inventory](../stock-check/README.md), we used these 40 decisions to look up prices and assign staff tasks. See why a shelf count of three can leave a shopper with no packs available. [Bahasa Melayu](../stock-check/bahasa-melayu.md)
 
+## Would the same request reach a different desk in English and Malay?
+
+The shopper in C26 asked in English for Taman Jaya after ruling out Taman Indah. In Malay, C32 asked for the same thing. C26 reached Taman Jaya. C32 waited. In our [second Odoo run](../stock-check/review/README.md), a reviewer could read C32 as activity 36.
+
+We [paired 20 English replies with 20 Malay replies](pairs.csv) by scenario, intended branch, its position and which branch came first. In three pairs only one reply went to a branch. In two more, both replies waited, but the English reply called for clarification and the Malay reply needed a reviewer. Those two pairs repeat the same scenario with the branch order reversed.
+
+The prompts used English instructions throughout. These fictional examples share an intent and differ in wording. They cannot measure a language effect in real traffic. Run [python3 pairs.py](pairs.py) in this folder to reproduce the table from the saved decisions and assignments. A blank task number means no activity of that kind.
+
 ## Can an old request still be claimed?
 
 Try this in a supplier demo. Leave the first offer open at Taman Jaya. Switch the ticket to Taman Indah, then back to Taman Jaya. Click the **original** offer. Does the inbox accept it? Ask to see the saved owner and the revision they accepted.
