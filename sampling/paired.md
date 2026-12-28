@@ -36,6 +36,10 @@ python3 -B sampling/paired.py
 python3 -B skills/ticket-routing-audit/scripts/test_compare.py
 ```
 
-The exercise in [assets](../skills/ticket-routing-audit/assets) is fictional. The public table uses all test rows, including seven with normalized text also in training. The test has 40 examples per category. Neither the mix nor the labels necessarily represent a particular support desk. These are two methods tested by Emble Labs, with no claim about a client or any supplier.
+For the fictional exercise, compare the [first router](../skills/ticket-routing-audit/assets/baseline.csv) and the [proposed replacement](../skills/ticket-routing-audit/assets/candidate.csv) before opening the [expected decisions](../skills/ticket-routing-audit/assets/key.csv).
+
+Each router makes one automatic mistake in those eight tickets. The new one fixes T04 but sends T02 to repair instead of returns. T05 goes from review to the right queue. A total alone hides all three changes.
+
+The public table uses all test rows, including seven with normalized text also in training. The test has 40 examples per category. Neither the mix nor the labels necessarily represent a particular support desk. These are two methods tested by Emble Labs, with no claim about a client or any supplier.
 
 [PolyAI BANKING77](https://huggingface.co/datasets/PolyAI/banking77) by Iñigo Casanueva, Tadas Temčinas, Daniela Gerz, Matthew Henderson and Ivan Vulić, [2020](https://arxiv.org/abs/2003.04807), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Emble Labs added predictions, routing decisions and the comparison. See the [protocol](../PROTOCOL.md) for the split and limits.
