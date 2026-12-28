@@ -31,6 +31,8 @@ We wrote 40 fictional replies in English and Malay. In 32, one branch was the in
 
 This exercise uses two fictional branches, repeated sentence patterns and one small model. Two passes cost an extra model call. Both can still pick the same wrong desk. We did not measure cost, customer response time, production accuracy or any vendor's service. The [Nancy pharmacy demo](https://emblelabs.com/nancy?utm_source=github&utm_medium=referral#branch-test) shows how to try this exercise with a supplier. The recording is separate. No messages were sent and no stock was checked.
 
+In a [follow-up with Odoo Inventory](../stock-check/README.md), we used these 40 decisions to look up prices and assign staff tasks. See why a shelf count of three can leave a shopper with no packs available. [Bahasa Melayu](../stock-check/bahasa-melayu.md)
+
 ## Can an old request still be claimed?
 
 Try this in a supplier demo. Leave the first offer open at Taman Jaya. Switch the ticket to Taman Indah, then back to Taman Jaya. Click the **original** offer. Does the inbox accept it? Ask to see the saved owner and the revision they accepted.

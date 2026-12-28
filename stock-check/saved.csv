@@ -1,0 +1,46 @@
+request,language,at_second,route,outcome,warehouse,on_hand,reserved,free,price_myr,price_list,reply,task,assignee,summary,sku,question
+START,en,0,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya has 3 packs of waterproof plasters. RM12 per pack of 20.,,,,,
+C01,en,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya has 3 packs of waterproof plasters. RM12 per pack of 20.,1,desk-JYA,PL20 follow-up C01,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C02,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,2,desk-IND,PL20 follow-up C02,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C03,ms,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,3,desk-IND,PL20 follow-up C03,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C04,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,4,desk-IND,PL20 follow-up C04,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C05,ms,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya ada 3 pek plaster kalis air. RM12 untuk satu pek (20 keping).,5,desk-JYA,PL20 follow-up C05,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C06,ms,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya ada 3 pek plaster kalis air. RM12 untuk satu pek (20 keping).,6,desk-JYA,PL20 follow-up C06,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C07,ms,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya ada 3 pek plaster kalis air. RM12 untuk satu pek (20 keping).,7,desk-JYA,PL20 follow-up C07,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C08,en,5,ASK,clarify,,,,,,,,,,,,
+C09,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,8,desk-IND,PL20 follow-up C09,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C10,ms,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,9,desk-IND,PL20 follow-up C10,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C11,ms,5,ASK,clarify,,,,,,,,,,,,
+C12,en,5,ASK,clarify,,,,,,,,,,,,
+C13,ms,5,REVIEW,review,,,,,,,,,,,,
+C14,ms,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya ada 3 pek plaster kalis air. RM12 untuk satu pek (20 keping).,10,desk-JYA,PL20 follow-up C14,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C15,en,5,REVIEW,review,,,,,,,,,,,,
+C16,ms,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,11,desk-IND,PL20 follow-up C16,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C17,ms,5,ASK,clarify,,,,,,,,,,,,
+C18,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,12,desk-IND,PL20 follow-up C18,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C19,ms,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,13,desk-IND,PL20 follow-up C19,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C20,ms,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,14,desk-IND,PL20 follow-up C20,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C21,ms,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya ada 3 pek plaster kalis air. RM12 untuk satu pek (20 keping).,15,desk-JYA,PL20 follow-up C21,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C22,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,16,desk-IND,PL20 follow-up C22,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C23,en,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya has 3 packs of waterproof plasters. RM12 per pack of 20.,17,desk-JYA,PL20 follow-up C23,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C24,ms,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,18,desk-IND,PL20 follow-up C24,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C25,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,19,desk-IND,PL20 follow-up C25,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C26,en,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya has 3 packs of waterproof plasters. RM12 per pack of 20.,20,desk-JYA,PL20 follow-up C26,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C27,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,21,desk-IND,PL20 follow-up C27,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C28,en,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,22,desk-IND,PL20 follow-up C28,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C29,en,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya has 3 packs of waterproof plasters. RM12 per pack of 20.,23,desk-JYA,PL20 follow-up C29,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C30,ms,5,REVIEW,review,,,,,,,,,,,,
+C31,en,5,ASK,clarify,,,,,,,,,,,,
+C32,ms,5,REVIEW,review,,,,,,,,,,,,
+C33,en,5,REVIEW,review,,,,,,,,,,,,
+C34,en,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya has 3 packs of waterproof plasters. RM12 per pack of 20.,24,desk-JYA,PL20 follow-up C34,PL20,<p>Can I check the packaging with a pharmacist?</p>
+C35,ms,5,REVIEW,review,,,,,,,,,,,,
+C36,ms,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya ada 3 pek plaster kalis air. RM12 untuk satu pek (20 keping).,25,desk-JYA,PL20 follow-up C36,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C37,ms,5,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,26,desk-IND,PL20 follow-up C37,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+C38,en,5,ASK,clarify,,,,,,,,,,,,
+C39,ms,5,REVIEW,review,,,,,,,,,,,,
+C40,en,5,Taman Jaya,available,JYA,3,0,3,12,JYA,Taman Jaya has 3 packs of waterproof plasters. RM12 per pack of 20.,27,desk-JYA,PL20 follow-up C40,PL20,<p>Can I check the packaging with a pharmacist?</p>
+F01,ms,20,Taman Jaya,none_free,JYA,3,3,0,,,Semua pek di Taman Jaya sudah ditempah.,28,desk-JYA,PL20 follow-up F01,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+F02,en,25,Taman Indah,unknown,IND,,,,,,Stock at Taman Indah is unconfirmed.,29,desk-IND,PL20 follow-up F02,PL20,<p>Can I check the packaging with a pharmacist?</p>
+F03,ms,31,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah ada 1 pek plaster kalis air. RM15 untuk satu pek (20 keping).,31,desk-IND,PL20 follow-up F03,PL20,<p>Boleh saya semak bungkusan ini dengan ahli farmasi?</p>
+F04,en,35,Taman Indah,available,IND,1,0,1,15,IND,Taman Indah has 1 pack of waterproof plasters. RM15 per pack of 20.,32,desk-IND,PL20 follow-up F04,PL20,<p>Can I check the packaging with a pharmacist?</p>
