@@ -1,0 +1,14 @@
+policy,stage,report,task_id
+distance,before,A,3
+distance,before,D,6
+distance,closed,D,6
+distance,later,D,6
+distance,later,E,7
+review,before,A,3
+review,before,C,5
+review,before,D,6
+review,closed,C,5
+review,closed,D,6
+review,later,C,5
+review,later,D,6
+review,later,E,7

@@ -6,6 +6,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 [Download the Excel comparison](https://github.com/emblelabs/support-ticket-routing/raw/refs/heads/main/ticket-routing-review.xlsx) · [Open the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review) · [Download the counts](results/summary.csv) · [Inspect all 77 queues](results/queues.csv) · [Check a decision](results/decisions.csv) · [Run the test](#run-the-test)
 
+**When should a service desk link duplicate requests?** In our Odoo Project demo, finishing one repair also closed a different job 75 feet away. [Compare the two crew queues](service-requests/README.md) or [run the five-report supplier exercise in Excel](https://raw.githubusercontent.com/emblelabs/support-ticket-routing/main/service-requests/dispatch.xlsx).
+
 **Comparing two help desks?** [See how both can make one mistake on different tickets](audit.md) or [download the offline routing and CRM checks (ZIP)](https://emblelabs.com/assets/resources/ticket-routing-audit-d6f58c104666.zip). The examples use fictional records.
 
 **Connecting a help desk to Odoo CRM?** In our [Gitea and Odoo lab test](crm-handoff/README.md), two retries kept the approved task. [Ticket 18](crm-handoff/comments.csv?plain=1#L19) showed no warning. [Ticket 24](crm-handoff/comments.csv?plain=1#L25) told Sales which accounts to check. [Check five tickets from the rep’s side](warning-recovery/README.md) or [see how Emble Labs would pilot the integration](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md).
