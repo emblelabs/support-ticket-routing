@@ -29,7 +29,7 @@ We wrote 40 fictional replies in English and Malay. In 32, one branch was the in
 
 **The last rule left 13 of 40 requests waiting.** Six times the model asked for clarification twice. In seven other cases it chose B twice, which meant two different destinations. Five of those seven shoppers had already provided enough information. A team choosing this rule would have to decide who handles those delays.
 
-This exercise uses two fictional branches, repeated sentence patterns and one small model. Two passes cost an extra model call. Both can still pick the same wrong desk. We did not measure cost, customer response time, production accuracy or any vendor's service. The [Nancy pharmacy demo](https://emblelabs.com/nancy?utm_source=github&utm_medium=referral#pharmacy-provider) is separate. No messages were sent and no stock was checked.
+This exercise uses two fictional branches, repeated sentence patterns and one small model. Two passes cost an extra model call. Both can still pick the same wrong desk. We did not measure cost, customer response time, production accuracy or any vendor's service. The [Nancy pharmacy demo](https://emblelabs.com/nancy?utm_source=github&utm_medium=referral#branch-test) shows how to try this exercise with a supplier. The recording is separate. No messages were sent and no stock was checked.
 
 ## Can an old request still be claimed?
 
@@ -43,7 +43,7 @@ We ran a separate [SQLite inbox](handoff.py) with a known destination, starting 
 | Ticket and branch | 0/2 | 2/2 |
 | Ticket, branch and revision | 0/2 | 0/2 |
 
-After switching back, the old offer named the correct branch but referred to revision 1. The current request was revision 3. Checking the revision stopped the old offer both times. When two workers tried to claim the same current request, exactly one won in each of six races. Replaying the claim or opening the same ticket again changed no saved records. [Recorded totals](claims.txt) · [Enterprise workflow evaluation at Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-routing)
+After switching back, the old offer named the correct branch but referred to revision 1. The current request was revision 3. Checking the revision stopped the old offer both times. When two workers tried to claim the same current request, exactly one won in each of six races. Replaying the claim or opening the same ticket again changed no saved records. [Recorded totals](claims.txt) · [Try the change of branch with your provider](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#branch-claim)
 
 ## Compare a supplier
 

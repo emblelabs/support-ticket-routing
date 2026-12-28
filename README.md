@@ -10,6 +10,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 ## If the team can review 400 requests
 
+[Set your own limits](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-routing) for reviews and misroutes. Then [check how easily a sample of 20 could miss every error](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-sample) in the tickets that bypassed review.
+
 Suppose you want no more than 50 automatic mismatches in this batch. At the 95% calibration target, the review queue fits but the 109 mismatches exceed the limit. Raising the target to 98% takes that down to 39, but now 684 requests need review. **None of the eight tested settings satisfies both limits.** Those example limits are illustrative. Other settings or other models could behave differently.
 
 | Method | Calibration target | Automatic assignments | Sent to review | Automatic mismatches | Match among automatic assignments |
