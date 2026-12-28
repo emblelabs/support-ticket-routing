@@ -12,6 +12,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 **Which customer got the follow-up?** In a separate [Gitea and Odoo CRM test](crm-handoff/README.md), two retries each left one task on the approved account. Only one warned the rep that the customer on the ticket had changed. [Check five tickets from the rep’s side](warning-recovery/README.md) after stopping the worker that posts the warning.
 
+**Who owns the next call?** One retry took the task away from the covering rep. [Compare five Odoo handoffs](shift-review/README.md) that all finished with one task.
+
 ## If the team can review 400 requests
 
 [Set your own limits](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-routing) for reviews and misroutes. Then [check how easily a sample of 20 could miss every error](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-sample) in the tickets that bypassed review.

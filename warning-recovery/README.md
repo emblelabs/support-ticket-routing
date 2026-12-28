@@ -8,6 +8,8 @@ A customer code changes on a support ticket after the integration has saved a sa
 
 Open the downloaded HTML in a browser. Decide what the rep should do on each ticket before revealing the CRM record. The exercise works offline and keeps no answers after you close it.
 
+Ticket 24 says “Assigned to Sales.” [Follow the renewal into the next shift](../shift-review/README.md) to see which rep actually owns the task after a retry.
+
 ## One comment, two very different outcomes
 
 In both examples below, the worker stopped after the help desk accepted a warning. We deliberately removed the instruction, leaving the correction number. We then started a fresh worker.

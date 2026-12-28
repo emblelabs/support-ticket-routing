@@ -1,0 +1,11 @@
+policy,account,lead_owner,activity_id,activity_owner,summary,outbound
+note,24-C017,early,,,,0
+note,24-C071,early,1,early,Review renewal price / sales#24,0
+deal,24-C017,early,,,,0
+deal,24-C071,late,1,early,Review renewal price / sales#24,0
+activity,24-C017,early,,,,0
+activity,24-C071,early,1,late,Review renewal price / sales#24,0
+overwrite,24-C017,early,,,,0
+overwrite,24-C071,late,1,late,Review renewal price / sales#24,0
+check,24-C017,early,,,,0
+check,24-C071,late,1,cover,Review renewal price / sales#24,0
