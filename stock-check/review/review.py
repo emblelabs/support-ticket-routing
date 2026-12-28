@@ -58,3 +58,26 @@ def read_inbox(root, uid):
 
 
 read_inbox(env, assign(env))
+
+
+def visibility(root):
+    """In the same shared-product lab, count readable records without filtering by owner."""
+    with root.registry.cursor() as cr, open("visibility.csv", "w", newline="", encoding="utf-8") as out:
+        db = root(cr=cr)
+        cr.execute("SELECT activity FROM review_link")
+        held = {row[0] for row in cr.fetchall()}
+        cr.execute("SELECT task FROM desk_log WHERE request LIKE %s AND task IS NOT NULL", ("C%",))
+        branch = {row[0] for row in cr.fetchall()}
+        require(len(held) == 7 and len(branch) == 27 and held.isdisjoint(branch))
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["login", "review_readable", "branch_readable"])
+        for login in ("support-review", "desk-JYA", "desk-IND"):
+            user = db["res.users"].search([("login", "=", login)]).ensure_one()
+            staff = db["mail.activity"].with_user(user)
+            require(not staff.env.su and not staff.env.is_admin())
+            found = staff.search([("id", "in", sorted(held | branch))])
+            visible = {a.id for a in found if a.note and a.summary and a.user_id.login}
+            writer.writerow([login, len(visible & held), len(visible & branch)])
+
+
+visibility(env)

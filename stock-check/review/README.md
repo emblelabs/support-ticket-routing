@@ -18,6 +18,12 @@ We added a step that assigns every held request to a reviewer outside either bra
 
 [Check every assignment](assignments.csv) against the [original records](../saved.csv). The activity type is **Branch review**. Each summary shows **Normal priority** and a request ID. Priority is a label. We tested read access under the reviewer’s ordinary account. We did not measure resolution, waiting time or delivery. No messages left the lab.
 
+## Who else could read those tasks?
+
+Both branch accounts could read all seven review activities. The reviewer could also read all 27 branch activities. [See the three account checks](visibility.csv). Each account could read the summary, note and assignee when we looked up the activities on the shared product without filtering by owner.
+
+Assigning an activity tells someone who should handle it. In this setup it does nothing to keep the message private. If your branches must keep requests separate, require a test with the intended permissions before using real customer data. These results apply only to this lab.
+
 ## Reproduce the check
 
 From this folder, run `python3 -B verify.py` to check the saved files. The parent verifier also counts four controls outside the 40 requests.

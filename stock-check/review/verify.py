@@ -48,6 +48,11 @@ def verify(folder):
                      category="Branch review", summary=f"Normal priority · PL20 {key}", sku="PL20",
                      note=f'<p>{source["language"]} · {escape(source["message"])}</p>') in inbox, key)
     require(len(seen) == 7, "assigned holds")
+    require(rows(folder / "visibility.csv") == [
+        dict(login=login, review_readable="7", branch_readable="27")
+        for login in ("support-review", "desk-JYA", "desk-IND")
+    ], "readable activities on the shared product")
+    print("All three test accounts can read all 34 activities on the shared product.")
     print("40 cases reconciled. 27 branch tasks intact, 6 clarification requests unchanged.")
     print("7 distinct holds visible to Rina Tan. No branch, quote or reply saved on any hold.")
 
