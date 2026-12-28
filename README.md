@@ -6,6 +6,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 [Download the Excel comparison](https://github.com/emblelabs/support-ticket-routing/raw/refs/heads/main/ticket-routing-review.xlsx) · [Open the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review) · [Download the counts](results/summary.csv) · [Inspect all 77 queues](results/queues.csv) · [Check a decision](results/decisions.csv) · [Run the test](#run-the-test)
 
+**Comparing two help desks?** [See how both can make one mistake on different tickets](audit.md) or [download the offline routing and CRM checks (ZIP)](https://emblelabs.com/assets/resources/ticket-routing-audit-d6f58c104666.zip). The examples use fictional records.
+
 **What if the customer names two branches?** In a separate [English and Malay routing test](branch-check/README.md), seven of 40 replies went to different desks when we swapped the labels A and B. Try the same replies with your supplier, then check who can claim a corrected request.
 
 **Which branch supplied the price?** [Check the saved Odoo tasks](stock-check/README.md) after a shopper switches branches and the last three packs are reserved. [Baca dalam bahasa Melayu](stock-check/bahasa-melayu.md).
@@ -69,7 +71,7 @@ If routing is the entire job and the existing desk meets both limits, keep it. W
 
 ## Compare your own help desk and two providers
 
-**Did the new router break anything the old one handled?** Our [paired audit](sampling/paired.md) found 102 new automatic mismatches. Only two were previously correct. The other 100 had gone to review. Use the [offline comparison](skills/ticket-routing-audit/SKILL.md) to check both sets by ticket ID.
+**Did the new router break anything the old one handled?** Our [paired audit](sampling/paired.md) found 102 new automatic mismatches. Only two were previously correct. The other 100 had gone to review. [Try the eight-ticket example](audit.md) before using the [offline comparison](skills/ticket-routing-audit/SKILL.md) to check both sets by ticket ID.
 
 In the [workbook](ticket-routing-review.xlsx), change the two limits on **Benchmark**. The results come from the same eight settings above. A system that sends everything to staff can meet the error limit without automating anything. Check the number of automatic assignments as well.
 
