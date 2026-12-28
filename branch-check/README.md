@@ -47,6 +47,8 @@ We ran a separate [SQLite inbox](handoff.py) with a known destination, starting 
 
 After switching back, the old offer named the correct branch but referred to revision 1. The current request was revision 3. Checking the revision stopped the old offer both times. When two workers tried to claim the same current request, exactly one won in each of six races. Replaying the claim or opening the same ticket again changed no saved records. [Recorded totals](claims.txt) · [Try the change of branch with your provider](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#branch-claim)
 
+Can a delayed message send a visitor back to a desk they already left? [Rehearse a clinic queue transfer](../queue-transfer/README.md) in English or Malay.
+
 Once the right desk has the request, which customer gets the follow-up? Our [separate CRM exercise](../crm-handoff/README.md) follows a correction from a Sales ticket to the saved Odoo activity.
 
 ## Compare a supplier

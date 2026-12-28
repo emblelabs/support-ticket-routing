@@ -10,6 +10,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 **Connecting a help desk to Odoo CRM?** In our [Gitea and Odoo lab test](crm-handoff/README.md), two retries kept the approved task. [Ticket 18](crm-handoff/comments.csv?plain=1#L19) showed no warning. [Ticket 24](crm-handoff/comments.csv?plain=1#L25) told Sales which accounts to check. [Check five tickets from the rep’s side](warning-recovery/README.md) or [see how Emble Labs would pilot the integration](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md).
 
+**Could an old message send a visitor back to registration?** [Test a clinic queue transfer in English and Malay](queue-transfer/README.md). Keep the same ticket and check the phone and waiting room screen after every update.
+
 **What if the customer names two branches?** In a separate [English and Malay routing test](branch-check/README.md), seven of 40 replies went to different desks when we swapped the labels A and B. Try the same replies with your supplier, then check who can claim a corrected request.
 
 **Which branch supplied the price?** [Check the saved Odoo tasks](stock-check/README.md) after a shopper switches branches and the last three packs are reserved. [Baca dalam bahasa Melayu](stock-check/bahasa-melayu.md).
