@@ -51,6 +51,8 @@ In a follow-up, we held the 600 requests where the two predictions differed. Tha
 
 This exploratory comparison ranks a complete batch. It uses the same public predictions as the table above, with a different rule for choosing the review queue. Both methods draw on the same training examples and features. A reviewer’s decision remains unknown.
 
+**Can the provider make that decision as tickets arrive?** At the 98% setting, 684 requests needed review. With 600 staff slots, keeping the remaining 84 waiting left 39 automatic disagreements. Routing them immediately left 71 in one shuffled order. [Check what happened to ticket 601 in the review queue and try your own limits](capacity/README.md).
+
 ## How to use this when choosing a team
 
 1. **Start with your current help desk.** Run the same held-back requests through its routing rules. Count automatic matches, mismatches and requests sent for review separately.

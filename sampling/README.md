@@ -8,6 +8,16 @@ A supplier shows you 20 tickets. All 20 reached the right queue. Could a buyer p
 
 In the offline file, select **Reveal the labels** to check 20 real row IDs against the published predictions. Try a fresh draw. For your own plan, change the three counts at the top. The random draws below always use the public benchmark.
 
+## Check the figures yourself
+
+Use [sample-size.ipynb](sample-size.ipynb) to plan a review or [inspection-replay.ipynb](inspection-replay.ipynb) to follow the individual tickets. Both use Python 3.10 or later and the same file of predictions.
+
+- **Kaggle.** Attach Emble Labs’ [BANKING77 Ticket Routing with Human Review](https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review) dataset to the notebook and run all cells. Internet access can stay off.
+- **Local Python.** Start in the repository root or the `sampling` folder, or put [decisions.csv](../results/decisions.csv) in the notebook’s working folder.
+- **Colab.** With no local file, the notebook reads the [pinned CSV](https://raw.githubusercontent.com/emblelabs/support-ticket-routing/76de229da4d77c1dc6c1c713faa48d7f800c351a/results/decisions.csv) from GitHub.
+
+Both notebooks check the file against the published SHA-256 digest. If a copy differs, the calculation stops. Check for an older `decisions.csv` in your working folder first. The first count to verify is **109 disagreements in 2,702 automatic assignments** after removing the seven text overlaps.
+
 ## What 400 reviews buy you
 
 Suppose your team has time to handle 400 requests. The classifier has already sent 371 to staff, so you have room for 29 spot checks if each takes the same effort. A random inspection that size would miss all 109 mismatches almost three times in ten.
