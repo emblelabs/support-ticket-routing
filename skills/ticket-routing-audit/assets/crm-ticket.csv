@@ -1,0 +1,7 @@
+scenario,tasks_a,tasks_b,response
+names,0,1,complete
+rollback,0,1,complete
+note,0,1,complete
+corrected,1,0,complete
+lost,0,1,complete
+moved,0,1,complete

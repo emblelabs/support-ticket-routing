@@ -45,6 +45,8 @@ We ran a separate [SQLite inbox](handoff.py) with a known destination, starting 
 
 After switching back, the old offer named the correct branch but referred to revision 1. The current request was revision 3. Checking the revision stopped the old offer both times. When two workers tried to claim the same current request, exactly one won in each of six races. Replaying the claim or opening the same ticket again changed no saved records. [Recorded totals](claims.txt) · [Try the change of branch with your provider](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#branch-claim)
 
+Once the right desk has the request, which customer gets the follow-up? Our [separate CRM exercise](../crm-handoff/README.md) follows a correction from a Sales ticket to the saved Odoo activity.
+
 ## Compare a supplier
 
 Give the supplier only the [exercise ZIP](supplier.zip). It contains the [instructions](supplier.md), 40 messages and a blank answer sheet. Agree on a time limit first. Keep a record of the initial decision for every case. A blank cell means evidence is missing. HOLD means the system explicitly waited. Because this key is public, vary the names and cases before using the exercise for procurement and make a matching key.

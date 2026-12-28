@@ -8,6 +8,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 **What if the customer names two branches?** In a separate [English and Malay routing test](branch-check/README.md), seven of 40 replies went to different desks when we swapped the labels A and B. Try the same replies with your supplier, then check who can claim a corrected request.
 
+**Which customer got the follow-up?** In a separate [Gitea and Odoo CRM test](crm-handoff/README.md), two retries each left one task on the approved account. Only one warned the rep that the customer on the ticket had changed.
+
 ## If the team can review 400 requests
 
 [Set your own limits](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-routing) for reviews and misroutes. Then [check how easily a sample of 20 could miss every error](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#ticket-sample) in the tickets that bypassed review.
@@ -54,6 +56,8 @@ This exploratory comparison ranks a complete batch. It uses the same public pred
 1. **Start with your current help desk.** Run the same held-back requests through its routing rules. Count automatic matches, mismatches and requests sent for review separately.
 2. **Give every candidate a review budget.** Set the allowable errors and the number of requests your staff can check before showing the answers. Ask how many requests the proposed rule would divert to people at your busiest hour.
 3. **Open one disputed request.** Can the reviewer see the message and the proposed change? In a [separate LangGraph exercise](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#inbox-test), an agent proposed a building pass when the sender wanted a booklet delivered elsewhere. Queue assignment alone cannot authorize an account change.
+
+4. **Check the saved CRM task.** Change the customer after the first write. [Score the retry on both accounts](crm-handoff/README.md#what-to-ask-an-integration-partner) and look for the warning the rep needs.
 
 If routing is the entire job and the existing desk meets both limits, keep it. When approval requires evidence from another system, [compare how each team handles the write and the retry](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents). Emble Labs develops custom AI workflows. This experiment compares public methods, with no customer deployments or vendor rankings.
 

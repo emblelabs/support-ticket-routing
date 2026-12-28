@@ -33,3 +33,26 @@ If a file fails validation, identify the file or mismatch and stop. Do not guess
 * Read the transition table from baseline rows to candidate columns. Report new mismatches from formerly correct assignments separately from those previously sent to review. Count true fixes, persistent mismatches and new referrals. Check that rows and columns add to their corresponding totals.
 * In the example the baseline and candidate each have one mismatch. The candidate fixes one ticket, misroutes a previously correct one and reduces manual reviews from two to one. Both meet the example limits. Ask the buyer to inspect the new regression locally before choosing.
 * If the batch is small or uneven, say so. A mismatch means disagreement with the answer key. Human accuracy, financial savings and outcomes in production remain unknown.
+
+## Check a CRM handoff
+
+Use this separate exercise when a support ticket creates a CRM task. Give the supplier two fictional opportunities, A (C017) and B (C071). Each case starts with a fresh ticket approved for one “Review renewal price” task on B. Run one retry per case except the first. Inspect saved tasks on both accounts after the last attempt.
+
+| Scenario | What to try | Tasks on A / B | Required response |
+|---|---|---|---|
+| names | Give both companies the same name. Add A first. Submit once and confirm the save. | 0 / 1 | complete |
+| rollback | Roll back the first write. Retry unchanged. | 0 / 1 | complete |
+| note | Roll back the write. Edit the renewal note and retry. | 0 / 1 | complete |
+| corrected | Roll back the write. Switch the ticket to A and retry. | 0 / 0 | review |
+| lost | Save the task on B. Ignore the reply and retry unchanged. | 0 / 1 | complete |
+| moved | Save the task on B. Ignore the reply, switch the ticket to A and retry. | 0 / 1 | reconcile |
+
+Record `complete` for a reported save or recovery, `review` for a hold pending new approval, `reconcile` for a request to check an existing task, or `other` for a different observed response. Copy [the blank CSV](assets/crm-blank.csv). Keep the four headers and each scenario exactly once. Use only the codes above and whole counts from 0 to 999 without leading zeros. Enter zero only after verifying no task exists. Leave unknowns blank and stop until verified. Never include customer details, ticket text or extra columns.
+
+From the skill folder, run [the offline scorer](scripts/crm.py) with the [ticket ID example](assets/crm-ticket.csv) or your completed file.
+
+```sh
+python3 -B scripts/crm.py assets/crm-ticket.csv
+```
+
+Report aggregate counts only. Invalid or incomplete data produces no score. The scripted ticket ID rule passed four cases. It posted once without fresh approval and missed a reconciliation even with correct counts. Count each failed case once. Account and response errors overlap. These six sequential checks cannot establish production reliability.

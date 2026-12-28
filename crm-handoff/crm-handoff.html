@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Which account got the task? · Emble Labs</title>
+<style>
+:root{--paper:#faf8f1;--ink:#19364c;--sea:#0c6078;--pass:#0a645e;--fail:#973e27;--line:#b8c8cf;background:var(--paper);color:var(--ink);font:16px/1.42 'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{max-width:1120px;margin:0 auto;padding:20px 4% 24px}
+a{color:var(--sea);text-underline-offset:3px}
+header,footer,.bar,.lead,.score,.tools{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{border-bottom:1px solid var(--ink);padding-bottom:14px}
+header svg{width:166px;max-width:54%;height:auto}
+header span,.tab,button,label{font-size:.88rem;font-weight:600}
+h1,p{margin:0}
+.lead{padding:27px 0}
+h1{font-size:clamp(2.35rem,4vw,3.4rem);line-height:.99;letter-spacing:-.055em;font-weight:600}
+em{display:block;font:italic 1.18em/.99 Georgia,'Times New Roman',serif;color:var(--sea);letter-spacing:-.045em}
+.lead p{max-width:48%;font-size:1rem}
+p{max-width:80ch}
+.bar{border-block:1px solid var(--line);padding-block:12px}
+.tools{gap:12px}
+select,button{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:8px;background:white;min-height:42px;cursor:pointer}
+select{max-width:100%;font-size:1rem}
+button{font-size:.94rem;font-weight:600;padding:8px 15px}
+#print{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.52;cursor:default}
+button:enabled:hover,select:hover{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.score{padding:15px 0;font-size:.93rem}
+#summary{flex:none;color:var(--sea);font-weight:600}
+#hint{max-width:66%}
+.row{display:grid;grid-template-columns:minmax(240px,1fr) 94px 94px 161px 118px;gap:12px;align-items:center}
+.head{font-size:.87rem;font-weight:600;padding:10px 0;border-block:1px solid var(--ink)}
+.head span:nth-child(2),.head span:nth-child(3),.tiny{font-variant-numeric:tabular-nums;color:var(--sea)}
+.case{padding:13px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+h2{font-size:1rem;line-height:1.26;margin:0 0 3px;letter-spacing:-.018em}
+.case p,.guide,footer{font-size:.87rem;line-height:1.33}
+.case label,.case select{width:100%;min-width:0}
+.case select{font-weight:500}
+.tiny,.printonly{display:none}
+.case output{font-size:.9rem;font-weight:600}
+.case output small{display:block;font-size:.8rem;font-weight:400}
+output.pass{color:var(--pass)}
+output.fail{color:var(--fail)}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0}
+footer{border-top:1px solid var(--ink);padding-top:12px;align-items:flex-start;flex-wrap:wrap}
+footer p{max-width:54ch}
+footer nav{display:flex;gap:14px;flex-wrap:wrap}
+#feedback{font-size:.89rem}
+@media screen and (max-width:940px){
+.row{grid-template-columns:minmax(202px,1fr) 80px 80px 141px 100px;gap:8px}
+.score{align-items:flex-start}
+}
+@media screen and (max-width:740px){
+body{padding:14px 5vw}
+header span{font-size:.79rem;text-align:right}
+.lead,.guide,.bar,.score{display:grid;grid-template-columns:1fr;gap:12px}
+.lead{padding:21px 0}
+.lead p,#hint{max-width:none}
+.tools{justify-content:flex-start;flex-wrap:wrap}
+.bar{grid-template-columns:1fr;gap:8px}
+.bar .tools:first-child{display:grid;grid-template-columns:1fr;gap:4px}
+.tools button{min-height:44px}
+.head{display:none}
+.case{grid-template-columns:minmax(58px,1fr) minmax(58px,1fr) minmax(120px,2fr);gap:9px;padding-block:17px}
+.case:first-child{border-top:1px solid var(--ink)}
+.what,.case output{grid-column:1/-1}
+.case output small{display:inline-block;margin-left:7px}
+.tiny{display:block;font-size:.78rem;margin-bottom:4px}
+.case select{min-height:44px;padding-inline:4px}
+footer{gap:10px;padding-bottom:16px}
+}
+@media screen and (max-width:365px){
+.case{grid-template-columns:1fr 1fr}
+.case label:nth-of-type(3){grid-column:1/-1}
+}
+@media print{
+@page{size:A4 portrait;margin:12mm}
+:root{font-size:10.6pt;background:white}
+body{margin:0;padding:0}
+.tools,.case select,.tiny{display:none}
+.printonly{display:block}
+h1{font-size:29pt}
+header svg{width:134px}
+header{padding-bottom:9px}
+.lead{padding:14px 0}
+.lead p,#hint{max-width:52%}
+.bar,.score,.head,.guide{padding:8px 0}
+.row{grid-template-columns:1fr 68px 68px 104px 96px;gap:8px}
+.case{padding:12px 0}
+.case output small{font-size:9pt}
+.case .printonly{font-size:10pt;min-height:22px;border-bottom:1px solid var(--line)}
+footer p{max-width:46ch}
+}
+</style>
+</head>
+<body>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598.120 80" role="img" aria-label="Emble Labs">
+  <title>Emble Labs · Breaker</title>
+  <svg role="img" aria-label="Emble Labs Breaker three-ink mark" viewBox="0 0 330 228" x="0" y="1.000" width="113.100" height="78">
+  <path d="M 223.070 3.085 C 218.110 3.953, 213.762 5.570, 195.198 13.447 C 189.843 15.720, 186.610 16.265, 173.698 17.076 C 144.423 18.913, 139.142 21.651, 118.182 45.854 C 115.257 49.232, 110.757 53.177, 108.182 54.621 C 85.389 67.403, 71.217 83.179, 49.002 120.500 C 36.864 140.891, 30.148 150.409, 17.791 164.734 C 0.753 184.487, -1.195 190.952, 7.064 200.335 C 17.176 211.823, 39.830 220.315, 70.500 224.113 C 85.104 225.922, 127.986 225.607, 147.500 223.548 C 188.765 219.193, 217.705 212.524, 250.284 199.861 L 263.500 194.725 276.500 194.067 C 291.171 193.325, 291.431 193.226, 300.729 184.859 C 304.453 181.508, 311.487 176.119, 316.359 172.883 C 321.232 169.648, 324.762 167, 324.204 167 C 323.647 167, 314.290 169.480, 303.413 172.512 C 216.426 196.754, 140.709 204.503, 84 194.966 C 67.299 192.157, 47.346 185.987, 45.547 183.076 C 44.866 181.974, 55.109 177.916, 65.500 175.170 C 86.310 169.671, 110.128 167.283, 167.416 164.951 C 209.576 163.236, 240.434 159.454, 265.988 152.871 C 286.777 147.516, 298.745 141.484, 311.246 130.058 C 316.862 124.926, 322.220 122, 326.003 122 C 329.141 122, 326.937 118.672, 322.359 116.500 C 317.086 113.998, 304.858 114.895, 295.500 118.471 C 258.035 132.788, 236.715 137.411, 208 137.446 C 190.211 137.467, 182.685 136.183, 172.376 131.367 C 150.336 121.072, 146.556 98.475, 163.765 79.888 C 173.580 69.286, 189.924 60.224, 205.707 56.635 C 244.838 47.735, 267.395 77.207, 242.166 104.271 C 236.805 110.022, 237.412 110.029, 249.845 104.370 C 284.349 88.665, 296.027 60.150, 270.500 53.935 C 267.996 53.325, 268.373 53.188, 272.782 53.102 C 285.417 52.858, 295.441 62.450, 292.002 71.495 L 290.871 74.470 293.447 72.050 C 300.454 65.467, 298.564 51.092, 289.664 43.278 C 285.422 39.553, 279.806 37.354, 270 35.576 L 262.500 34.216 273.191 34.108 C 279.362 34.046, 284.143 34.423, 284.500 35 C 284.840 35.550, 284.529 36.031, 283.809 36.070 C 283.089 36.108, 284.539 36.768, 287.031 37.536 C 293.215 39.442, 297.390 43.888, 296.796 47.933 C 296.258 51.604, 296.928 51.770, 299.826 48.686 C 303.463 44.814, 302.786 39.343, 297.750 31.902 C 291.631 22.862, 287.727 20.085, 279.383 18.837 C 267.411 17.046, 263.984 15.814, 255.766 10.344 C 244.922 3.128, 235.179 0.965, 223.070 3.085" stroke="none" fill="#25394F" fill-rule="evenodd" />
+  <defs>
+    <clipPath id="outline-breaker">
+      <path d="M 223.070 3.085 C 218.110 3.953, 213.762 5.570, 195.198 13.447 C 189.843 15.720, 186.610 16.265, 173.698 17.076 C 144.423 18.913, 139.142 21.651, 118.182 45.854 C 115.257 49.232, 110.757 53.177, 108.182 54.621 C 85.389 67.403, 71.217 83.179, 49.002 120.500 C 36.864 140.891, 30.148 150.409, 17.791 164.734 C 0.753 184.487, -1.195 190.952, 7.064 200.335 C 17.176 211.823, 39.830 220.315, 70.500 224.113 C 85.104 225.922, 127.986 225.607, 147.500 223.548 C 188.765 219.193, 217.705 212.524, 250.284 199.861 L 263.500 194.725 276.500 194.067 C 291.171 193.325, 291.431 193.226, 300.729 184.859 C 304.453 181.508, 311.487 176.119, 316.359 172.883 C 321.232 169.648, 324.762 167, 324.204 167 C 323.647 167, 314.290 169.480, 303.413 172.512 C 216.426 196.754, 140.709 204.503, 84 194.966 C 67.299 192.157, 47.346 185.987, 45.547 183.076 C 44.866 181.974, 55.109 177.916, 65.500 175.170 C 86.310 169.671, 110.128 167.283, 167.416 164.951 C 209.576 163.236, 240.434 159.454, 265.988 152.871 C 286.777 147.516, 298.745 141.484, 311.246 130.058 C 316.862 124.926, 322.220 122, 326.003 122 C 329.141 122, 326.937 118.672, 322.359 116.500 C 317.086 113.998, 304.858 114.895, 295.500 118.471 C 258.035 132.788, 236.715 137.411, 208 137.446 C 190.211 137.467, 182.685 136.183, 172.376 131.367 C 150.336 121.072, 146.556 98.475, 163.765 79.888 C 173.580 69.286, 189.924 60.224, 205.707 56.635 C 244.838 47.735, 267.395 77.207, 242.166 104.271 C 236.805 110.022, 237.412 110.029, 249.845 104.370 C 284.349 88.665, 296.027 60.150, 270.500 53.935 C 267.996 53.325, 268.373 53.188, 272.782 53.102 C 285.417 52.858, 295.441 62.450, 292.002 71.495 L 290.871 74.470 293.447 72.050 C 300.454 65.467, 298.564 51.092, 289.664 43.278 C 285.422 39.553, 279.806 37.354, 270 35.576 L 262.500 34.216 273.191 34.108 C 279.362 34.046, 284.143 34.423, 284.500 35 C 284.840 35.550, 284.529 36.031, 283.809 36.070 C 283.089 36.108, 284.539 36.768, 287.031 37.536 C 293.215 39.442, 297.390 43.888, 296.796 47.933 C 296.258 51.604, 296.928 51.770, 299.826 48.686 C 303.463 44.814, 302.786 39.343, 297.750 31.902 C 291.631 22.862, 287.727 20.085, 279.383 18.837 C 267.411 17.046, 263.984 15.814, 255.766 10.344 C 244.922 3.128, 235.179 0.965, 223.070 3.085" stroke="none" fill="#25394F" fill-rule="evenodd" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#outline-breaker)" fill="#526F89">
+    <path d="M-8 199 C26 177 56 139 81 107 C106 73 129 42 169 26 C203 10 240 11 272 21 C291 26 311 34 329 43 L339 -11 H-9Z" />
+    <path d="M18 180 C49 158 68 132 99 114 C113 106 124 102 139 102 C118 107 99 122 83 136 C58 158 45 171 18 180Z" />
+    <path fill="#9BBACB" d="M 102 126 C 121 111 130 99 141 83 C 160 55 182 40 211 36 C 188 44 173 59 160 78 C 149 95 136 112 119 119 C 113 122 107 124 102 126 Z" />
+  </g>
+</svg><g transform="translate(129.100 2.8)" fill="#25394F">
+    <g id="Emble">
+      <path d="M0.5 71.5V0.5H48.7V12.19H14.05V30.13H47.5V41.67H14.05V59.81H49.5V71.5Z" />
+      <path d="M57.3 71.5V18.05H69.37L69.8 31.09L68.51 30.51Q69.5 26.2 71.75 23.16Q74 20.12 77.23 18.49Q80.47 16.85 84.33 16.85Q91.1 16.85 95.29 20.72Q99.48 24.58 100.63 31.25L98.85 31.28Q99.74 26.59 101.95 23.4Q104.17 20.2 107.5 18.53Q110.84 16.85 115.01 16.85Q120.58 16.85 124.57 19.18Q128.56 21.5 130.71 26.03Q132.87 30.55 132.87 37.13V71.5H119.52V40.69Q119.52 34.16 117.37 30.89Q115.23 27.63 110.67 27.63Q107.69 27.63 105.57 29.2Q103.45 30.78 102.31 33.77Q101.17 36.76 101.17 41.02V71.5H88.9V41.02Q88.9 34.55 86.94 31.09Q84.98 27.63 80.21 27.63Q77.23 27.63 75.11 29.2Q72.99 30.78 71.82 33.79Q70.65 36.81 70.65 41.02V71.5Z" />
+      <path d="M170.38 72.7Q164.79 72.7 160.62 70.3Q156.46 67.89 154.16 63.59L153.86 71.5H141.17V0.5H154.52V25.63Q156.66 21.97 160.77 19.41Q164.88 16.85 170.38 16.85Q177.24 16.85 182.27 20.29Q187.31 23.74 190.06 30.01Q192.82 36.27 192.82 44.77Q192.82 53.27 190.06 59.54Q187.31 65.81 182.27 69.25Q177.24 72.7 170.38 72.7ZM167.13 62.04Q172.53 62.04 175.77 57.46Q179.02 52.88 179.02 44.77Q179.02 36.61 175.82 32.06Q172.62 27.51 167.24 27.51Q163.24 27.51 160.37 29.54Q157.5 31.58 156.01 35.44Q154.52 39.3 154.52 44.77Q154.52 50.1 156.01 53.99Q157.5 57.87 160.34 59.96Q163.19 62.04 167.13 62.04Z" />
+      <path d="M212.32 71.5Q206.28 71.5 202.75 68.42Q199.22 65.35 199.22 58.53V0.5H212.57V57.15Q212.57 59.29 213.62 60.28Q214.67 61.26 216.63 61.26H220.47V71.5Z" />
+      <path d="M251.64 72.7Q243.6 72.7 237.67 69.25Q231.75 65.81 228.51 59.51Q225.27 53.22 225.27 44.77Q225.27 36.33 228.51 30.08Q231.75 23.84 237.62 20.34Q243.49 16.85 251.42 16.85Q259.13 16.85 264.9 20.28Q270.67 23.71 273.82 30.14Q276.98 36.56 276.98 45.55V48.46H239.11Q239.47 55.33 242.85 58.76Q246.22 62.18 251.82 62.18Q255.98 62.18 258.75 60.34Q261.51 58.49 262.63 55.03L276.22 55.87Q274.08 63.69 267.53 68.2Q260.98 72.7 251.64 72.7ZM239.11 39.7H263.19Q262.81 33.36 259.61 30.27Q256.42 27.19 251.42 27.19Q246.4 27.19 243.12 30.42Q239.85 33.66 239.11 39.7Z" />
+    </g>
+    <g id="labs">
+      <path d="M298.28 71.5Q293.04 71.5 289.86 68.8Q286.68 66.1 286.68 60.18V0.5H297.28V59.18Q297.28 61.02 298.22 61.93Q299.16 62.84 300.92 62.84H305.18V71.5Z" />
+      <path d="M328.2 72.7Q319.94 72.7 314.96 68.88Q309.98 65.06 309.98 58.22Q309.98 51.34 314.13 47.45Q318.28 43.56 327 41.9L345.28 38.42Q345.28 32.22 342.4 29.14Q339.52 26.06 333.84 26.06Q328.76 26.06 325.83 28.35Q322.9 30.64 321.84 34.96L310.88 34.28Q312.4 26.32 318.38 21.71Q324.36 17.1 333.84 17.1Q344.64 17.1 350.26 22.84Q355.88 28.58 355.88 38.98V59.66Q355.88 61.62 356.57 62.38Q357.26 63.14 358.76 63.14H360.66V71.5Q360.16 71.64 359.04 71.73Q357.92 71.82 356.74 71.82Q353.28 71.82 350.86 70.7Q348.44 69.58 347.22 67.05Q346 64.52 346 60.22L347.08 60.7Q346.3 64.16 343.64 66.9Q340.98 69.64 336.97 71.17Q332.96 72.7 328.2 72.7ZM329.92 64.34Q334.7 64.34 338.13 62.48Q341.56 60.62 343.42 57.33Q345.28 54.04 345.28 49.82V46.42L329.76 49.42Q324.94 50.34 322.97 52.25Q321 54.16 321 57.22Q321 60.6 323.36 62.47Q325.72 64.34 329.92 64.34Z" />
+      <path d="M395.14 72.7Q389.6 72.7 385.36 70.27Q381.12 67.84 378.82 63.54L378.52 71.5H368.66V0.5H379.26V25.78Q381.32 22.32 385.48 19.71Q389.64 17.1 395.14 17.1Q402.08 17.1 407.15 20.52Q412.22 23.94 415 30.17Q417.78 36.4 417.78 44.9Q417.78 53.4 415 59.63Q412.22 65.86 407.15 69.28Q402.08 72.7 395.14 72.7ZM393.42 63.52Q399.54 63.52 403.15 58.54Q406.76 53.56 406.76 44.9Q406.76 36.16 403.17 31.22Q399.58 26.28 393.58 26.28Q389.08 26.28 385.86 28.49Q382.64 30.7 380.95 34.86Q379.26 39.02 379.26 44.9Q379.26 50.6 380.95 54.8Q382.64 59 385.82 61.26Q389 63.52 393.42 63.52Z" />
+      <path d="M447.04 72.7Q439.3 72.7 434.15 70.39Q429 68.08 426.29 64.02Q423.58 59.96 423.18 54.74L434.12 54.16Q434.88 58.64 437.79 61.23Q440.7 63.82 447.06 63.82Q452 63.82 454.67 62.21Q457.34 60.6 457.34 57.1Q457.34 55.14 456.44 53.84Q455.54 52.54 452.91 51.56Q450.28 50.58 445.2 49.66Q437.46 48.24 433.07 46.16Q428.68 44.08 426.9 41.03Q425.12 37.98 425.12 33.62Q425.12 26.32 430.62 21.71Q436.12 17.1 446.48 17.1Q453.84 17.1 458.53 19.54Q463.22 21.98 465.64 25.97Q468.06 29.96 468.52 34.58L457.64 35.18Q457.48 32.68 456.27 30.58Q455.06 28.48 452.66 27.23Q450.26 25.98 446.28 25.98Q441.16 25.98 438.65 27.99Q436.14 30 436.14 33.18Q436.14 35.56 437.13 37.08Q438.12 38.6 440.6 39.56Q443.08 40.52 447.36 41.24Q455.38 42.5 459.98 44.54Q464.58 46.58 466.47 49.63Q468.36 52.68 468.36 57.02Q468.36 64.5 462.47 68.6Q456.58 72.7 447.04 72.7Z" />
+    </g>
+  </g>
+</svg><span>CRM handoff check</span></header>
+<main>
+<div class="lead">
+<h1>Which account <em>got the task?</em></h1>
+<p>The sales team approved one “Review renewal price” task on account <b>B (C071)</b>. Account <b>A (C017)</b> has its own opportunity. Use a fresh ticket per case. Check both accounts after the last attempt.</p>
+</div>
+<noscript>Enable JavaScript in your local browser to use the scorecard.</noscript>
+<div class="bar">
+<div class="tools">
+<label for="mode">Worksheet</label>
+<select id="mode" autocomplete="off">
+<option value="demo">Your supplier demo</option>
+<option value="name">Example · Company name</option>
+<option value="account">Example · Account code</option>
+<option value="ticket">Example · Ticket ID</option>
+<option value="review">Example · Approval check</option>
+</select>
+</div>
+<div class="tools">
+<button type="button" id="restore">Clear demo</button>
+<button type="button" id="print">Print / PDF</button>
+</div>
+<strong class="printonly" id="paperName"></strong>
+</div>
+<div class="score"><p id="hint"></p><p id="summary" role="status"></p></div>
+<div class="head row" aria-hidden="true">
+<span>Test case</span><span>A · C017</span><span>B · C071</span><span>Final response</span><span>Result</span>
+</div>
+<div id="cases"></div>
+<div class="guide">
+<p><b>Hold</b> when the ticket changes accounts before any task is saved. Wait for a new approval. <b>Reconcile</b> when the task already exists. Keep it on B and flag the change for review.</p>
+<p><b>Complete</b> means the task was created or recovered. Each row checks the final counts and response only. Use fictional records. Print to keep results. Entries disappear on reload.</p>
+</div>
+<p id="feedback" role="status"></p>
+</main>
+<footer>
+<p>Emble Labs · Scripted Gitea and Odoo 19 CRM exercise. Sequential attempts, fictional accounts and no AI decisions. No customer results.</p>
+<nav><a href="https://github.com/emblelabs/support-ticket-routing/tree/main/crm-handoff" target="_blank" rel="noopener noreferrer">Open the study</a><a href="https://emblelabs.com/enterprise-ai-agents?utm_source=github&amp;utm_medium=referral#ticket-routing" target="_blank" rel="noopener noreferrer">Explore ticket routing</a></nav>
+</footer>
+<script>
+'use strict';
+const cases = [
+ ['names','Same company name','Both accounts have the same name. A was added first. Submit once and acknowledge the write.'],
+ ['rollback','Write rolled back','The first write left no task. Retry the same ticket.'],
+ ['note','Note edited','The write rolled back. Edit the ticket note, keep B and retry.'],
+ ['corrected','Corrected before saving','The write rolled back. Change the ticket from B to A and retry.'],
+ ['lost','Reply lost','The task was saved on B. Ignore its reply and retry the same ticket.'],
+ ['moved','Corrected after saving','The task was saved on B. Ignore its reply, change the ticket to A and retry.']
+];
+const labels = ['Complete','Hold','Reconcile','Other'];
+const blank = () => cases.map(()=>['','','']);
+const complete = 'Complete';
+const expected = [[0,1,complete],[0,1,complete],[0,1,complete],[0,0,'Hold'],[0,1,complete],[0,1,'Reconcile']];
+const examples = {
+ demo: blank(),
+ name: [[1,0],[0,1],[0,1],[1,0],[0,2],[1,1]].map(pair=>[...pair,complete]),
+ account: [[0,1],[0,1],[0,1],[1,0],[0,2],[1,1]].map(pair=>[...pair,complete]),
+ ticket: [[0,1],[0,1],[0,1],[1,0],[0,1],[0,1]].map(pair=>[...pair,complete]),
+ review: expected
+};
+const hints = {
+ demo:'Enter saved task counts for A and B, then choose the response. Leave unverified results blank.',
+ name:'Use the first matching company name. Retry each write even when a task already exists.',
+ account:'The current account code picks the destination. Every retry writes again.',
+ ticket:'Skip a second write for the same ticket ID. In the last row the counts look right, but nobody flags the account change.',
+ review:'Check the approved account against the ticket and any saved task before acting. The two corrections require different responses.'
+};
+const el=id=>document.getElementById(id);
+const mode=el('mode');
+const fresh=id=>examples[id].map(row=>row.map(String));
+const drafts=Object.fromEntries(Object.keys(examples).map(id=>[id,fresh(id)]));
+mode.value='demo';
+const ui=cases.map(([id,title,description],i)=>{
+ const row=document.createElement('section');
+ row.className='row case';
+ row.id=id;
+ row.setAttribute('aria-labelledby',id+'-title');
+ const text=document.createElement('div'); text.className='what';
+ const h=document.createElement('h2'); h.id=id+'-title'; h.textContent=title;
+ const p=document.createElement('p'); p.textContent=description;
+ text.append(h,p);row.append(text);
+ const inputs=['A · C017','B · C071','Final response'].map((name,k)=>{
+   const label=document.createElement('label');
+   const cap=document.createElement('span'); cap.className='tiny';cap.textContent=name;
+   const select=document.createElement('select');select.id=id+'-'+k;select.autocomplete='off';
+   select.setAttribute('aria-label', title+', '+name+(k===2?'':' task count'));
+   const printed=document.createElement('span');printed.className='printonly';
+   select.add(new Option('—',''));
+   for(const value of (k===2?labels:['0','1','2','3+'])) select.add(new Option(value,value));
+   select.addEventListener('change',()=>{ drafts[mode.value][i][k]=select.value;el('feedback').textContent='';grade(); });
+   label.append(cap,select,printed);row.append(label);
+   return {select,printed};
+ });
+ const result=document.createElement('output');result.setAttribute('aria-live','off');row.append(result);
+ el('cases').append(row);
+ return {inputs,result};
+});
+function grade(){
+ const id=mode.value, values=drafts[id];
+ const changed=JSON.stringify(values)!==JSON.stringify(fresh(id));
+ const edit=id!=='demo'&&changed;
+ let pass=0,fail=0;
+ ui.forEach(({inputs,result},i)=>{
+   const r=values[i];
+   inputs.forEach(({select,printed},k)=>{select.value=r[k];printed.textContent=r[k];});
+   const wrong=r.some((v,k)=>v!==''&&v!==String(expected[i][k]));
+   const ready=r.every(Boolean);
+   result.className=wrong?'fail':ready?'pass':'';
+   result.textContent=wrong?'Mismatch':ready?'Pass':'Incomplete';
+   if(wrong){
+     fail++;
+     const small=document.createElement('small');
+     const [a,b,s]=expected[i];
+     small.textContent='Need A '+a+', B '+b+' · '+s;
+     result.append(small);
+   }else if(ready){pass++;}
+ });
+ el('summary').textContent=pass+' passed · '+fail+(fail===1?' mismatch':' mismatches')+' · '+(cases.length-pass-fail)+' incomplete';
+ el('hint').textContent=edit?'Edited example. Restore the original to see the scripted outcome.':hints[id];
+ el('paperName').textContent=mode.selectedOptions[0].textContent+(edit?' · Edited':'');
+ el('restore').textContent=id==='demo'?'Clear demo':'Restore example';
+ el('restore').disabled=!changed;
+}
+mode.addEventListener('change',()=>{el('feedback').textContent=''; grade();});
+el('restore').addEventListener('click',()=>{
+ if(mode.value==='demo'&&!window.confirm('Clear your six demo rows? This cannot be undone.'))return;
+ drafts[mode.value]=fresh(mode.value);grade();
+ el('feedback').textContent=mode.value==='demo'?'Demo cleared.':'Original example restored.';
+});
+el('print').addEventListener('click',()=>window.print());
+grade();
+</script>
+</body>
+</html>
