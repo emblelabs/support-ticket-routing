@@ -18,4 +18,10 @@ Daripada 40 pertanyaan rekaan dalam bahasa Melayu dan bahasa Inggeris, 27 mendap
 
 Kami menggunakan keputusan penghalaan yang disimpan, dua senarai harga dan akaun staf ujian dalam Odoo 19. Kami mengesahkan bahawa staf boleh melihat tugasan yang diberikan kepada mereka. Kami tidak menghantar mesej WhatsApp atau mengukur masa respons ahli farmasi.
 
-[Lihat demo Nancy](https://emblelabs.com/nancy?utm_source=github&utm_medium=referral#pharmacist-handoff) · [Pilih masa untuk sesi 10 minit](https://emblelabs.com/book?utm_source=github&utm_medium=referral)
+## Adakah ahli farmasi sudah menerima pertanyaan itu?
+
+Tugasan semakan stok di kaunter dan pertanyaan untuk ahli farmasi memerlukan tindakan yang berbeza. Dalam [simulasi Nancy di Taman Jaya](https://emblelabs.com/nancy?utm_source=github&utm_medium=referral#serah-kepada-ahli-farmasi), biarkan pertanyaan pelanggan tanpa jawapan. Bandingkan mesej pelanggan dengan rekod di kaunter. Kemudian terima pertanyaan sebagai ahli farmasi. Apakah yang masih perlu dibuat?
+
+Simulasi ini menggunakan data rekaan dan berjalan berasingan daripada ujian Odoo di atas.
+
+[Cuba empat ujian stok dalam bahasa Melayu](https://emblelabs.com/guides/whatsapp-farmasi?utm_source=github&utm_medium=referral#ujian-stok) · [Pilih masa untuk sesi 10 minit](https://emblelabs.com/book?utm_source=github&utm_medium=referral)
