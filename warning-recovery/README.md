@@ -25,7 +25,7 @@ Look at the [comment history](events.csv) before choosing a rule. Ticket 25 took
 
 Start with your own help desk. Ask a second person to open a corrected ticket after a restart using ordinary staff access. Can they name the saved task, the approved account, the corrected account and the next action? Inspect both CRM accounts too. Ask to see the same records again after another retry.
 
-If the native workflow handles those changes and preserves the staff note, keep it. If the approval lives in one system and the record in another, ask a supplier to show you how it reconciles them. [See the earlier account check at Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#crm-handoff) or [schedule a walkthrough](https://emblelabs.com/book).
+If the native workflow handles those changes and preserves the staff note, keep it. If approvals and corrections live in different systems, [see the pilot Emble Labs would propose](https://github.com/emblelabs/.github/blob/main/buyer-review/rfp/crm-pilot.md). [See the earlier account check at Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#crm-handoff) or [schedule a walkthrough](https://emblelabs.com/book?utm_source=github&utm_medium=referral).
 
 ### Try your own sandbox
 
