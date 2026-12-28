@@ -88,7 +88,7 @@ class Client:
             connection.request(method, "/api/v1" + path, data, self.auth)
             response = connection.getresponse()
             require(response.status == expected, f"{method} {path} returned {response.status}")
-            return json.load(response)
+            return None if response.status == 204 else json.load(response)
         finally:
             connection.close()
 

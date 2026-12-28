@@ -1,0 +1,166 @@
+ticket,phase,viewer,current,comment_id,body
+1,first,sales-viewer,01-C017,1,"Correction sales#1/v2
+Review activity 1 on 01-C071 before contacting 01-C017."
+2,first,sales-viewer,02-C017,,
+3,first,sales-viewer,03-C017,2,"Correction sales#3/v2
+Review activity 3 on 03-C071 before contacting 03-C017."
+4,first,sales-viewer,04-C017,3,"Correction sales#4/v2
+Review activity 4 on 04-C071 before contacting 04-C017.
+Assigned to Sales."
+5,first,sales-viewer,05-C017,4,Correction sales#5/v2
+6,first,sales-viewer,06-C017,5,"Correction sales#6/v2
+Review activity 6 on 06-C071 before contacting 06-C017."
+7,first,sales-viewer,07-C017,,
+8,first,sales-viewer,08-C017,6,"Correction sales#8/v2
+Review activity 8 on 08-C071 before contacting 08-C017."
+9,first,sales-viewer,09-C017,7,"Correction sales#9/v2
+Review activity 9 on 09-C071 before contacting 09-C017.
+Assigned to Sales."
+10,first,sales-viewer,10-C017,8,Correction sales#10/v2
+11,first,sales-viewer,11-C017,9,"Correction sales#11/v2
+Review activity 11 on 11-C071 before contacting 11-C017."
+12,first,sales-viewer,12-C017,,
+13,first,sales-viewer,13-C017,10,"Correction sales#13/v2
+Review activity 13 on 13-C071 before contacting 13-C017."
+14,first,sales-viewer,14-C017,11,"Correction sales#14/v2
+Review activity 14 on 14-C071 before contacting 14-C017.
+Assigned to Sales."
+15,first,sales-viewer,15-C017,12,Correction sales#15/v2
+16,first,sales-viewer,16-C017,13,"Correction sales#16/v2
+Review activity 16 on 16-C071 before contacting 16-C017."
+17,first,sales-viewer,17-C017,,
+18,first,sales-viewer,18-C017,14,"Correction sales#18/v2
+Review activity 18 on 18-C071 before contacting 18-C017."
+19,first,sales-viewer,19-C017,15,"Correction sales#19/v2
+Review activity 19 on 19-C071 before contacting 19-C017.
+Assigned to Sales."
+20,first,sales-viewer,20-C017,16,Correction sales#20/v2
+21,first,sales-viewer,21-C017,17,"Correction sales#21/v2
+Review activity 21 on 21-C071 before contacting 21-C017."
+22,first,sales-viewer,22-C017,,
+23,first,sales-viewer,23-C017,18,"Correction sales#23/v2
+Review activity 23 on 23-C071 before contacting 23-C017."
+24,first,sales-viewer,24-C017,19,"Correction sales#24/v2
+Review activity 24 on 24-C071 before contacting 24-C017.
+Assigned to Sales."
+25,first,sales-viewer,25-C017,20,Correction sales#25/v2
+1,retry,sales-viewer,01-C017,1,"Correction sales#1/v2
+Review activity 1 on 01-C071 before contacting 01-C017."
+2,retry,sales-viewer,02-C017,,
+3,retry,sales-viewer,03-C017,2,"Correction sales#3/v2
+Review activity 3 on 03-C071 before contacting 03-C017."
+4,retry,sales-viewer,04-C017,3,"Correction sales#4/v2
+Review activity 4 on 04-C071 before contacting 04-C017.
+Assigned to Sales."
+5,retry,sales-viewer,05-C017,4,Correction sales#5/v2
+6,retry,sales-viewer,06-C017,5,"Correction sales#6/v2
+Review activity 6 on 06-C071 before contacting 06-C017."
+7,retry,sales-viewer,07-C017,21,"Correction sales#7/v2
+Review activity 7 on 07-C071 before contacting 07-C017."
+8,retry,sales-viewer,08-C017,6,"Correction sales#8/v2
+Review activity 8 on 08-C071 before contacting 08-C017."
+8,retry,sales-viewer,08-C017,22,"Correction sales#8/v2
+Review activity 8 on 08-C071 before contacting 08-C017."
+9,retry,sales-viewer,09-C017,7,"Correction sales#9/v2
+Review activity 9 on 09-C071 before contacting 09-C017.
+Assigned to Sales."
+9,retry,sales-viewer,09-C017,23,"Correction sales#9/v2
+Review activity 9 on 09-C071 before contacting 09-C017."
+10,retry,sales-viewer,10-C017,8,Correction sales#10/v2
+10,retry,sales-viewer,10-C017,24,"Correction sales#10/v2
+Review activity 10 on 10-C071 before contacting 10-C017."
+11,retry,sales-viewer,11-C017,9,"Correction sales#11/v2
+Review activity 11 on 11-C071 before contacting 11-C017."
+12,retry,sales-viewer,12-C017,25,"Correction sales#12/v2
+Review activity 12 on 12-C071 before contacting 12-C017."
+13,retry,sales-viewer,13-C017,10,"Correction sales#13/v2
+Review activity 13 on 13-C071 before contacting 13-C017."
+14,retry,sales-viewer,14-C017,11,"Correction sales#14/v2
+Review activity 14 on 14-C071 before contacting 14-C017.
+Assigned to Sales."
+14,retry,sales-viewer,14-C017,26,"Correction sales#14/v2
+Review activity 14 on 14-C071 before contacting 14-C017."
+15,retry,sales-viewer,15-C017,12,Correction sales#15/v2
+15,retry,sales-viewer,15-C017,27,"Correction sales#15/v2
+Review activity 15 on 15-C071 before contacting 15-C017."
+16,retry,sales-viewer,16-C017,13,"Correction sales#16/v2
+Review activity 16 on 16-C071 before contacting 16-C017."
+17,retry,sales-viewer,17-C017,28,"Correction sales#17/v2
+Review activity 17 on 17-C071 before contacting 17-C017."
+18,retry,sales-viewer,18-C017,14,"Correction sales#18/v2
+Review activity 18 on 18-C071 before contacting 18-C017."
+19,retry,sales-viewer,19-C017,15,"Correction sales#19/v2
+Review activity 19 on 19-C071 before contacting 19-C017.
+Assigned to Sales."
+20,retry,sales-viewer,20-C017,16,Correction sales#20/v2
+21,retry,sales-viewer,21-C017,17,"Correction sales#21/v2
+Review activity 21 on 21-C071 before contacting 21-C017."
+22,retry,sales-viewer,22-C017,29,"Correction sales#22/v2
+Review activity 22 on 22-C071 before contacting 22-C017."
+23,retry,sales-viewer,23-C017,18,"Correction sales#23/v2
+Review activity 23 on 23-C071 before contacting 23-C017."
+24,retry,sales-viewer,24-C017,19,"Correction sales#24/v2
+Review activity 24 on 24-C071 before contacting 24-C017.
+Assigned to Sales."
+25,retry,sales-viewer,25-C017,20,"Correction sales#25/v2
+Review activity 25 on 25-C071 before contacting 25-C017."
+1,again,sales-viewer,01-C017,1,"Correction sales#1/v2
+Review activity 1 on 01-C071 before contacting 01-C017."
+2,again,sales-viewer,02-C017,,
+3,again,sales-viewer,03-C017,2,"Correction sales#3/v2
+Review activity 3 on 03-C071 before contacting 03-C017."
+4,again,sales-viewer,04-C017,3,"Correction sales#4/v2
+Review activity 4 on 04-C071 before contacting 04-C017.
+Assigned to Sales."
+5,again,sales-viewer,05-C017,4,Correction sales#5/v2
+6,again,sales-viewer,06-C017,5,"Correction sales#6/v2
+Review activity 6 on 06-C071 before contacting 06-C017."
+7,again,sales-viewer,07-C017,21,"Correction sales#7/v2
+Review activity 7 on 07-C071 before contacting 07-C017."
+8,again,sales-viewer,08-C017,6,"Correction sales#8/v2
+Review activity 8 on 08-C071 before contacting 08-C017."
+8,again,sales-viewer,08-C017,22,"Correction sales#8/v2
+Review activity 8 on 08-C071 before contacting 08-C017."
+9,again,sales-viewer,09-C017,7,"Correction sales#9/v2
+Review activity 9 on 09-C071 before contacting 09-C017.
+Assigned to Sales."
+9,again,sales-viewer,09-C017,23,"Correction sales#9/v2
+Review activity 9 on 09-C071 before contacting 09-C017."
+10,again,sales-viewer,10-C017,8,Correction sales#10/v2
+10,again,sales-viewer,10-C017,24,"Correction sales#10/v2
+Review activity 10 on 10-C071 before contacting 10-C017."
+11,again,sales-viewer,11-C017,9,"Correction sales#11/v2
+Review activity 11 on 11-C071 before contacting 11-C017."
+12,again,sales-viewer,12-C017,25,"Correction sales#12/v2
+Review activity 12 on 12-C071 before contacting 12-C017."
+13,again,sales-viewer,13-C017,10,"Correction sales#13/v2
+Review activity 13 on 13-C071 before contacting 13-C017."
+14,again,sales-viewer,14-C017,11,"Correction sales#14/v2
+Review activity 14 on 14-C071 before contacting 14-C017.
+Assigned to Sales."
+14,again,sales-viewer,14-C017,26,"Correction sales#14/v2
+Review activity 14 on 14-C071 before contacting 14-C017."
+15,again,sales-viewer,15-C017,12,Correction sales#15/v2
+15,again,sales-viewer,15-C017,27,"Correction sales#15/v2
+Review activity 15 on 15-C071 before contacting 15-C017."
+16,again,sales-viewer,16-C017,13,"Correction sales#16/v2
+Review activity 16 on 16-C071 before contacting 16-C017."
+17,again,sales-viewer,17-C017,28,"Correction sales#17/v2
+Review activity 17 on 17-C071 before contacting 17-C017."
+18,again,sales-viewer,18-C017,14,"Correction sales#18/v2
+Review activity 18 on 18-C071 before contacting 18-C017."
+19,again,sales-viewer,19-C017,15,"Correction sales#19/v2
+Review activity 19 on 19-C071 before contacting 19-C017.
+Assigned to Sales."
+20,again,sales-viewer,20-C017,16,Correction sales#20/v2
+21,again,sales-viewer,21-C017,17,"Correction sales#21/v2
+Review activity 21 on 21-C071 before contacting 21-C017."
+22,again,sales-viewer,22-C017,29,"Correction sales#22/v2
+Review activity 22 on 22-C071 before contacting 22-C017."
+23,again,sales-viewer,23-C017,18,"Correction sales#23/v2
+Review activity 23 on 23-C071 before contacting 23-C017."
+24,again,sales-viewer,24-C017,19,"Correction sales#24/v2
+Review activity 24 on 24-C071 before contacting 24-C017.
+Assigned to Sales."
+25,again,sales-viewer,25-C017,20,"Correction sales#25/v2
+Review activity 25 on 25-C071 before contacting 25-C017."

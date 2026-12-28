@@ -17,6 +17,10 @@ Emble Labs connected a private Gitea ticket queue to Odoo 19 CRM in a local lab.
 
 A duplicate counter would give both runs a clean bill of health. Ticket 18 still needed someone to decide whether the old task belonged there. On [ticket 22](comments.csv#L23), the first transaction had rolled back. The warning asked for fresh approval and no task was saved.
 
+## What if the warning fails?
+
+[See what a second account could read](../warning-recovery/README.md) after stopping the worker before or after it posted. In two cases, a comment survived with just a reference and no instruction for Sales.
+
 ## What to ask an integration partner
 
 Try the same correction in your existing help desk first. If it preserves the approved account, finds the saved activity and shows staff which records to check, keep that workflow. If approval and customer identity live in separate systems, ask whoever builds the integration to show all three records in a sandbox.

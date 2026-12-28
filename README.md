@@ -8,7 +8,7 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 **What if the customer names two branches?** In a separate [English and Malay routing test](branch-check/README.md), seven of 40 replies went to different desks when we swapped the labels A and B. Try the same replies with your supplier, then check who can claim a corrected request.
 
-**Which customer got the follow-up?** In a separate [Gitea and Odoo CRM test](crm-handoff/README.md), two retries each left one task on the approved account. Only one warned the rep that the customer on the ticket had changed.
+**Which customer got the follow-up?** In a separate [Gitea and Odoo CRM test](crm-handoff/README.md), two retries each left one task on the approved account. Only one warned the rep that the customer on the ticket had changed. [Check five tickets from the rep’s side](warning-recovery/README.md) after stopping the worker that posts the warning.
 
 ## If the team can review 400 requests
 
