@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which tickets never arrived? · Emble Labs</title>
+<style>
+:root{--ink:#18344a;--sea:#126584;--mist:#dceaf0;--rule:#adc2cc;--paper:#f9f8f2;--clay:#9a411e}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1000px;padding:0 clamp(18px,5vw,56px);background:var(--paper);color:var(--ink);
+ font:17px/1.5 'Avenir Next',system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,footer,.row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+header,footer{padding:24px 0;border-bottom:1px solid var(--rule)}
+header img{max-width:52%}header span,.kicker,.id{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:var(--sea)}
+main{margin:clamp(28px,5vw,60px) 0}
+a{color:var(--sea);text-underline-offset:3px}
+h1,blockquote{font:normal clamp(37px,5.6vw,67px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px;text-wrap:balance}
+h2{font-size:1.3rem;margin:0 0 10px;line-height:1.23}
+p{margin:9px 0;max-width:68ch}
+b,label{font-weight:650}
+button,select,input{font:inherit;color:inherit;max-width:100%;min-height:46px}
+select{border:1px solid var(--rule);background:#fff;padding:8px;border-radius:3px;width:100%}
+button,input::file-selector-button{cursor:pointer;background:var(--ink);color:white;font:inherit;font-weight:600;padding:10px 17px;border-radius:4px;border:none;margin:0}
+button:hover,input::file-selector-button:hover{background:var(--sea)}
+input::file-selector-button{margin-right:12px}input{margin:12px 0 0}
+:focus-visible{outline:3px solid var(--clay);outline-offset:4px}
+.route{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 15px;margin:18px 0}
+.route>strong{font:normal 34px/1 Georgia,serif;letter-spacing:-.03em}
+.strip{height:13px;grid-column:1/-1;display:flex;gap:0;background:var(--mist)}
+.strip i{display:block;background:var(--sea)}
+.strip .miss{background:repeating-linear-gradient(125deg,var(--clay) 0 4px, var(--paper) 4px 6px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(23px,5vw,50px);margin:32px 0 25px;padding:24px 0;border-block:1px solid var(--rule)}
+.split>*{min-width:0}
+.hint,footer,.fine{font-size:.91rem;color:#425d6b}
+footer{border-top:1px solid var(--rule);border-bottom:none}
+#feedback{color:var(--clay);font-weight:600}
+blockquote{font-size:clamp(27px,4vw,47px);line-height:1.16;min-height:3em;margin:32px 0;white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.quiet{background:transparent;color:var(--sea);border:1px solid var(--rule)}
+.quiet:hover{background:var(--mist)}.kicker{margin-bottom:12px}
+.entry{border-top:1px solid var(--rule);padding:18px 0 23px;break-inside:avoid}
+.entry h2{margin:5px 0 16px;font:normal 24px/1.25 Georgia,serif}
+.entry dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
+dt{font-size:.85rem;color:var(--sea)}dd{font-weight:600;margin:2px 0}
+#deskTitle{font-size:1.05rem;margin-bottom:14px}#position{margin-top:24px}
+@media(max-width:720px){.split{grid-template-columns:1fr}header span,.kicker{font-size:12px}.entry dl{grid-template-columns:1fr 1fr;gap:13px}button{font-size:.96rem}header{padding:20px 0}body{font-size:16px}}
+@media print{header,footer{padding:10px 0}button,.actions,input{display:none}main{margin:15px 0}h1{font-size:30px}.entry h2{font-size:17px}body{font-size:13px;background:white}.entry{padding:10px 0}}
+</style>
+<header><img alt="Emble Labs" width="174" src="data:image/svg+xml;base64,{{MARK}}"><span>BANKING77 / 95%</span></header>
+<main>
+<section id="intro">
+<h1 tabindex="-1" id="startTitle">Which tickets never arrived?</h1>
+<p>Every arrival matched its label in 30 queues. Yet 18 of those queues missed 31 requests sent elsewhere. Pick a queue to see both sides.</p>
+<noscript>Open desks.csv to compare arrivals with outbound disagreements. Enable JavaScript for the local review.</noscript>
+<div class="split">
+<div>
+<label for="desk">Support queue</label>
+<select id="desk"></select>
+<div id="totals" aria-live="polite"></div>
+</div>
+<div>
+<h2>Would you route it here?</h2>
+<p>Read the original messages before seeing either model’s decision.</p>
+<p><a href="https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv" target="_blank" rel="noopener noreferrer">Save PolyAI’s test.csv ↗</a> to your device, then choose it below. Keep the original file unchanged.</p>
+<label><input id="file" type="file" accept=".csv" aria-label="Open the original BANKING77 test.csv"></label>
+<p id="feedback" role="status"></p>
+<p class="hint" id="ready">Only the public test file works. Your choices stay in this tab. Reload to erase them.</p>
+<button id="start" hidden>Start review</button>
+</div>
+</div>
+<p class="fine">Emble Labs tested a linear classifier on 3,080 public requests. Each bar uses its own total. Blue shows matches, stripes show disagreements and pale blue shows requests on hold. A mismatch deserves a closer look.</p>
+</section>
+<section id="review" hidden>
+<div class="row"><b id="deskTitle"></b><button class="quiet" id="quit">Discard review</button></div>
+<p class="kicker" id="position"></p>
+<blockquote id="message" tabindex="-1"></blockquote>
+<p>Does this message belong in the selected queue?</p>
+<div class="actions" id="choices">
+<button data-choice="Here">Send here</button><button data-choice="Elsewhere">Send elsewhere</button><button data-choice="Clarify" class="quiet">Ask for clarification</button>
+</div>
+<button class="quiet" id="back" hidden>Previous message</button>
+</section>
+<section id="result" hidden>
+<p class="kicker" id="topic"></p>
+<h1 id="finishTitle" tabindex="-1">Compare your decisions</h1>
+<p id="score"></p>
+<p class="fine">These examples were picked for discussion. They cannot measure your accuracy. “Held” means a model deferred to staff. Both models use the 95% calibration setting.</p>
+<div class="actions"><button id="save">Save decisions without messages</button><button id="again" class="quiet">Choose another queue</button></div>
+<div id="records"></div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/emblelabs/support-ticket-routing/blob/main/sampling/two-way/README.md">Read the method</a>
+<a href="https://emblelabs.com/enterprise-ai-agents?utm_source=github&amp;utm_medium=referral#ticket-routing">Compare routing options ↗</a>
+<a href="https://emblelabs.com/book?utm_source=github&amp;utm_medium=referral">Book a call ↗</a>
+<p class="fine"><a href="https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data">PolyAI BANKING77</a> · Iñigo Casanueva, Tadas Temčinas, Daniela Gerz, Matthew Henderson and Ivan Vulić (2020) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Emble Labs selected examples and added routing predictions. Original labels retained.</p>
+</footer>
+<script>
+'use strict';
+const labels={{LABELS}}, rows={{ROWS}};
+const get=id=>document.getElementById(id), desk=get('desk');
+const nameOf=code=>code===-1?'Held':labels[code].replaceAll('_',' ');
+const display=n=>n[0].toUpperCase()+n.slice(1);
+const make=(tag,s)=>{const item=document.createElement(tag);item.textContent=s;return item};
+const hash='d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d';
+let texts=[], order=[], choices=[], current=0, pass=0;
+function queue(){
+  const k=+desk.value;
+  const count=predicate=>rows.filter(([a,b])=>predicate(a,b)).length;
+  const arrived=count((a,b)=>b===k), matched=count((a,b)=>a===k&&b===k);
+  const held=count((a,b)=>a===k&&b===-1), total=count(a=>a===k);
+  function bar(title,size,disagreements){
+    const el=make('div','');el.className='route';
+    el.append(make('span',title),make('strong',matched+' / '+size));
+    const stripe=make('div','');stripe.className='strip';stripe.setAttribute('aria-hidden','true');
+    for(const [n,c] of [[matched,'ok'],[disagreements,'miss']]){
+      const seg=make('i','');seg.className=c;seg.style.width=100*n/size+'%';stripe.append(seg);
+    }
+    el.append(stripe);return el;
+  }
+  get('totals').replaceChildren(bar('Arrivals with this label',arrived,arrived-matched),
+    bar('Labeled requests that arrived',total,total-held-matched),
+    make('p',((arrived-matched)===1?'One arrival had':(arrived-matched)+' arrivals had')+' a different label. Of the '+total+' requests with this label, '+(total-held-matched)+' went elsewhere and '+held+(held===1?' was':' were')+' held for review.'));
+}
+labels.forEach((v,i)=>desk.add(new Option(display(nameOf(i)),i)));
+desk.value=labels.indexOf('virtual_card_not_working');desk.onchange=queue;queue();
+// Only the exact public test file can reach this parser. Three records span multiple lines.
+function parse(s){
+  const result=[];let value='',fields=[],quoted=false;
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c==='"'){
+      if(quoted&&s[i+1]==='"'){value+='"';i++}else quoted=!quoted;
+    }else if(!quoted&&c===','){fields.push(value);value=''}
+    else if(!quoted&&(c==='\n'||c==='\r')){
+      if(c==='\r'&&s[i+1]==='\n')i++;
+      result.push([...fields,value]);fields=[];value='';
+    }else value+=c;
+  }
+  if(fields.length||value)result.push([...fields,value]);
+  result.shift();
+  if(result.length!==rows.length||result.some(([s,k,...extra],i)=>!s||extra.length||k!==labels[rows[i][0]]))throw Error();
+  return result.map(r=>r[0]);
+}
+get('file').onchange=async e=>{
+  const serial=++pass,file=e.target.files[0];
+  get('start').hidden=true;texts=[];get('ready').hidden=false;
+  get('feedback').textContent='';
+  if(!file)return;
+  try{
+    if(file.size!==239961)throw Error();
+    const bytes=await file.arrayBuffer();
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    if(serial!==pass)return;
+    if(Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')!==hash)throw Error();
+    texts=parse(new TextDecoder().decode(bytes));
+    get('feedback').textContent='Verified all 3,080 requests.';
+    get('ready').hidden=true;get('start').hidden=false;
+  }catch{
+    if(serial===pass)get('feedback').textContent='Could not verify this file. Save the original test.csv again and open this page in a current browser.';
+  }
+};
+function show(section,focus){
+  for(const id of ['intro','review','result'])get(id).hidden=id!==section;
+  get(focus).focus();
+}
+function ask(){
+  get('message').textContent=texts[order[current]];
+  get('position').textContent='MESSAGE '+(current+1)+' / '+order.length;
+  get('back').hidden=current===0;
+  show('review','message');
+}
+get('start').onclick=()=>{
+  if(texts.length!==rows.length)return;
+  const k=+desk.value;
+  const main=[],same=[],other=[];
+  rows.forEach(([a,b],i)=>{
+    if(b<0)return;
+    if(a!==b){if(a===k||b===k)main.push(i)}
+    else (a===k?same:other).push(i);
+  });
+  order=main.concat(same.slice(0,2),other.slice(0,2));
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  current=0;choices=[];get('deskTitle').textContent=display(nameOf(k));ask();
+};
+function reset(){
+  choices=[];order=[];get('records').replaceChildren();get('message').textContent='';
+  show('intro','startTitle');
+}
+get('back').onclick=()=>{if(current>0){current--;ask()}};
+get('again').onclick=get('quit').onclick=reset;
+function reveal(){
+  const k=+desk.value;
+  get('topic').textContent=display(nameOf(k));
+  const relevant=order.filter(i=>rows[i][0]!==rows[i][1]);
+  const unexpected=relevant.filter(i=>rows[i][1]===k).length;
+  get('score').textContent='You checked '+order.length+' messages. Among the label disagreements, '+unexpected+' came to this desk and '+(relevant.length-unexpected)+' went elsewhere. You asked for clarification on '+choices.filter(x=>x==='Clarify').length+'.';
+  get('records').replaceChildren();
+  order.forEach((n,i)=>{
+    const [a,b,c]=rows[n], el=make('article','');el.className='entry';
+    const id=make('span','TEST ROW '+(n+1));id.className='id';el.append(id,make('h2',texts[n]));
+    const pairs=make('dl','');
+    for(const [title,value] of [['Your decision',choices[i]],['Reference',nameOf(a)],['Linear',nameOf(b)],['Closest example',nameOf(c)]]){
+      const col=make('div','');col.append(make('dt',title),make('dd',value));pairs.append(col);
+    }
+    el.append(pairs);get('records').append(el);
+  });
+  show('result','finishTitle');
+}
+get('choices').onclick=e=>{
+  const decision=e.target.dataset.choice;
+  if(!decision||current>=order.length)return;
+  choices[current++]=decision;
+  if(current===order.length)reveal();else ask();
+};
+get('save').onclick=()=>{
+  const output=['queue,test_row,choice,reference,linear,closest'];
+  for(const [i,n] of order.entries()){
+    const [a,b,c]=rows[n];
+    output.push([labels[+desk.value],n+1,choices[i],labels[a],labels[b],labels[c]||'REVIEW'].join(','));
+  }
+  const link=make('a','');
+  link.download='queue-review.csv';
+  link.href=URL.createObjectURL(new Blob([output.join('\r\n')+'\r\n'],{type:'text/csv'}));
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+</script>
+</html>

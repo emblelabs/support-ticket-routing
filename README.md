@@ -6,6 +6,8 @@ A provider says its ticket router gets 96% right. How big a review queue does yo
 
 [Download the Excel comparison](https://github.com/emblelabs/support-ticket-routing/raw/refs/heads/main/ticket-routing-review.xlsx) · [Open the data on Kaggle](https://www.kaggle.com/datasets/emblelabs/banking77-ticket-routing-with-human-review) · [Download the counts](results/summary.csv) · [Inspect all 77 queues](results/queues.csv) · [Check a decision](results/decisions.csv) · [Run the test](#run-the-test)
 
+**Which requests never arrived?** On 18 desks, all 612 incoming assignments matched their labels. Another 31 requests labeled for those desks went elsewhere. [Read the original messages before seeing either model’s choice](sampling/two-way/README.md).
+
 **When should a service desk link duplicate requests?** In our Odoo Project demo, finishing one repair also closed a different job 75 feet away. [Compare the two crew queues](service-requests/README.md) or [run the five-report supplier exercise in Excel](https://raw.githubusercontent.com/emblelabs/support-ticket-routing/main/service-requests/dispatch.xlsx).
 
 **Comparing two help desks?** [See how both can make one mistake on different tickets](audit.md) or [download the offline routing and CRM checks (ZIP)](https://emblelabs.com/assets/resources/ticket-routing-audit-d6f58c104666.zip). The examples use fictional records.

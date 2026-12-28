@@ -8,6 +8,8 @@ A supplier shows you 20 tickets. All 20 reached the right queue. Could a buyer p
 
 In the offline file, select **Reveal the labels** to check 20 real row IDs against the published predictions. Try a fresh draw. For your own plan, change the three counts at the top. The random draws below always use the public benchmark.
 
+**What did the requests actually say?** [Review the original messages with the labels hidden](two-way/README.md). Compare three lost-card arrivals to the two requests the desk never saw. The reviewer uses the full batch. The random sampling analysis below excludes seven training overlaps.
+
 ## Check the figures yourself
 
 Use [sample-size.ipynb](sample-size.ipynb) to plan a review or [inspection-replay.ipynb](inspection-replay.ipynb) to follow the individual tickets. Both use Python 3.10 or later and the same file of predictions.

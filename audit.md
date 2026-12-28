@@ -9,6 +9,8 @@ Two routers each send one of eight fictional tickets to the wrong queue. The new
 
 Both meet the example limits of two reviews and one error. Ask the supplier to show how a reviewer would catch T02 and what happens to the customer’s request while it waits.
 
+[Try a second check on public routing data](sampling/two-way/README.md). A desk received 26 matching tickets and missed five requests with its label. Which export would show both?
+
 ## Reproduce the comparison
 
 [Download the Emble Labs routing audit (ZIP)](https://emblelabs.com/assets/resources/ticket-routing-audit-d6f58c104666.zip) · [Check which version you have](https://github.com/emblelabs/.github/blob/main/buyer-review/current/README.md)
