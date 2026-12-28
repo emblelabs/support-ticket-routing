@@ -1,9 +1,11 @@
 """Compare routing proposals against a buyer's held-out answers. Python 3.10+.
-Reads three local CSVs. Prints aggregate JSON only. No network or third-party packages.
+Reads three local CSVs. Prints aggregate JSON only. Optional private change list.
+No network or third-party packages.
 """
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -35,16 +37,17 @@ def read_file(path, field):
     return items
 
 
+def classify(expected, actual):
+    if actual == 'REVIEW':
+        return 'review'
+    return 'correct' if actual == expected else 'wrong'
+
+
 def score(key, before, after, max_review, max_errors):
     if not key or key.keys() != before.keys() or key.keys() != after.keys():
         raise ValueError('The three files must contain exactly the same ticket IDs.')
     if min(max_review,max_errors) < 0:
         raise ValueError('Use nonnegative limits.')
-
-    def classify(expected, actual):
-        if actual == 'REVIEW':
-            return 'review'
-        return 'correct' if actual == expected else 'wrong'
 
     pairs = Counter((classify(v,before[k]),classify(v,after[k])) for k,v in key.items())
     matrix = {i:{j:pairs[i,j] for j in STATES} for i in STATES}
@@ -55,6 +58,31 @@ def score(key, before, after, max_review, max_errors):
         counts['within_limits'] = counts['review'] <= max_review and counts['wrong'] <= max_errors
         result[name] = counts
     return result
+
+
+def changes_filename(value):
+    # A basename in the current private folder, never a path supplied by a CSV.
+    if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.csv', value)
+            or re.fullmatch(r'(?i:con|prn|aux|nul|com[0-9]|lpt[0-9])\.csv', value)):
+        raise argparse.ArgumentTypeError('Use a simple new .csv filename in this folder.')
+    return value
+
+
+def save_changes(filename, key, before, after):
+    # Exclusive creation rejects existing files, including dangling symlinks.
+    # Only validated tokens enter the file. Stream rows in answer-key order.
+    def private_open(path, flags):
+        return os.open(path, flags, 0o600)
+
+    with open(filename, 'x', encoding='utf-8', newline='', opener=private_open) as output:
+        writer = csv.writer(output, lineterminator='\n')
+        writer.writerow(('ticket_id', 'expected', 'baseline', 'candidate',
+                         'baseline_state', 'candidate_state'))
+        for ticket, expected in key.items():
+            old, new = before[ticket], after[ticket]
+            if old != new:
+                writer.writerow((ticket, expected, old, new,
+                                 classify(expected, old), classify(expected, new)))
 
 
 def limit(value):
@@ -69,6 +97,8 @@ def main():
         p.add_argument(arg,type=Path)
     p.add_argument('--max-review',required=True,type=limit)
     p.add_argument('--max-errors',required=True,type=limit)
+    p.add_argument('--changes', type=changes_filename, metavar='NAME.csv',
+                   help='Save changed decisions with opaque IDs in a new local file.')
     args = p.parse_args()
     inputs = [('key',args.key,'expected'),('baseline',args.baseline,'decision'),
               ('candidate',args.candidate,'decision')]
@@ -84,6 +114,17 @@ def main():
         result = score(*data, args.max_review, args.max_errors)
     except ValueError as exc:
         sys.exit(str(exc))
+    if args.changes:
+        try:
+            save_changes(args.changes, *data)
+        except FileExistsError:
+            sys.exit('Change file already exists. Choose a new filename.')
+        except (OSError, csv.Error):
+            sys.exit('Could not save the private change list. Discard any partial file.')
+    for name, value in result['limits'].items():
+        if value >= result['tickets']:
+            print(f'Warning. {name} covers the entire batch and cannot disqualify either workflow.',
+                  file=sys.stderr)
     print(json.dumps(result,indent=2))
 
 

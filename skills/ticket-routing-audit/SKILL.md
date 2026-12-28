@@ -25,7 +25,21 @@ Use [compare.py](scripts/compare.py) with Python 3.10 or later. No installation 
 python3 -B scripts/compare.py assets/key.csv assets/baseline.csv assets/candidate.csv --max-review 2 --max-errors 1
 ```
 
-If a file fails validation, identify the file or mismatch and stop. Do not guess missing labels or silently drop IDs. A successful command means the data could be scored. Check each result’s within_limits field separately.
+If a file fails validation, identify the file or mismatch and stop. Do not guess missing labels or silently drop IDs. A successful command means the data could be scored. Check each result’s within_limits field separately. A warning means a limit equals or exceeds the batch size. Even the worst result in that category would pass. Confirm the intended capacity before drawing a conclusion.
+
+## Inspect changed decisions privately
+
+The example has one error under each workflow. Which ticket should the buyer review? Add `--changes changes.csv` to the command above to find out.
+
+| Fictional ticket | Baseline → candidate | What changed |
+| --- | --- | --- |
+| T02 | returns → repair | A correct assignment became a mistake. Start here. |
+| T04 | setup → repair | A previous mistake was fixed. |
+| T05 | REVIEW → returns | The workflow correctly handled a ticket that previously needed staff. |
+
+Use this option only when the buyer wants a private file. Run it from a private local folder. Choose a new filename with 1–64 letters, digits, underscores or hyphens before `.csv`, starting with a letter or digit. The script never overwrites a file. On POSIX it creates the file with owner-only access.
+
+The CSV pairs each changed ID with the expected queue, both decisions and both scores. It includes moves between two wrong queues. In a spreadsheet, import each column as text so IDs such as 001 keep their leading zeros. Unchanged errors still count in the totals. A header alone means no decision changed. Keep the CSV with the private answer key. Never paste the IDs, queue names or rows into the shared report.
 
 ## Explain what changed
 

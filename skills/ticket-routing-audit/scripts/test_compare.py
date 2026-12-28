@@ -1,5 +1,7 @@
 """Black-box tests. Run python3 -B test_compare.py alongside compare.py."""
+import csv
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -100,6 +102,113 @@ class CompareTests(unittest.TestCase):
     def test_negative_limits(self):
         self.invoke(FILES, review=-1, reject=True)
         self.invoke(FILES, errors=-1, reject=True)
+
+
+class LocalChangesTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.folder = Path(scratch.name)
+        self.files = ["key.csv", "baseline.csv", "candidate.csv"]
+        for name in self.files:
+            orig = SCRIPT.parents[1] / "assets" / name
+            (self.folder / name).write_bytes(orig.read_bytes())
+        self.out = self.folder / "changes.csv"
+
+    def run_tool(self, *options, review=2, errors=1, reject=False):
+        run = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), *self.files, "--max-review",
+             str(review), "--max-errors", str(errors), *options],
+            cwd=self.folder, capture_output=True, text=True, timeout=10)
+        for secret in ("T02", "T04", "T05", "returns", "setup", "repair", LABEL, OTHER):
+            self.assertNotIn(secret, run.stdout + run.stderr)
+        if reject:
+            self.assertNotEqual(run.returncode, 0)
+            self.assertEqual(run.stdout, "")
+        else:
+            self.assertEqual(run.returncode, 0, run.stderr)
+        return run
+
+    def read_changes(self):
+        with self.out.open(encoding="utf-8", newline="") as f:
+            rows = csv.reader(f)
+            self.assertEqual(next(rows), ["ticket_id", "expected", "baseline",
+                                          "candidate", "baseline_state", "candidate_state"])
+            return list(rows)
+
+    def test_shuffled_example_and_private_output(self):
+        regular = self.run_tool()
+        self.assertEqual(regular.stderr, "")
+        self.assertEqual(set(f.name for f in self.folder.iterdir()), set(self.files))
+        self.assertEqual(self.run_tool("--changes", self.out.name).stdout, regular.stdout)
+        self.assertEqual(self.read_changes(), [
+            ["T02", "returns", "returns", "repair", "correct", "wrong"],
+            ["T04", "repair", "setup", "repair", "wrong", "correct"],
+            ["T05", "returns", "REVIEW", "returns", "review", "correct"],
+        ])
+        if os.name == "posix":
+            self.assertEqual(self.out.stat().st_mode & 0o077, 0)
+
+    def test_different_wrong_queues_and_new_reviews(self):
+        cases = ["T04", "T02", "T05", "T06"]
+        rows = [("repair", "setup", "returns"), ("returns", "REVIEW", "setup"),
+                ("setup", "setup", "REVIEW"), ("setup", "repair", "repair")]
+        for index, name in enumerate(self.files):
+            data = list(zip(cases, rows))
+            if index == 1:
+                data.reverse()
+            (self.folder / name).write_text((KEY if index == 0 else RESULT)
+                + "".join(f"{ticket},{row[index]}\n" for ticket, row in data), encoding="utf-8")
+        result = self.run_tool("--changes", self.out.name)
+        self.assertEqual(json.loads(result.stdout)["transitions"]["wrong"]["wrong"], 2)
+        self.assertEqual(self.read_changes(), [
+            ["T04", "repair", "setup", "returns", "wrong", "wrong"],
+            ["T02", "returns", "REVIEW", "setup", "review", "wrong"],
+            ["T05", "setup", "setup", "REVIEW", "correct", "review"],
+        ])
+
+    def test_no_changes_header_only(self):
+        (self.folder / "candidate.csv").write_bytes((self.folder / "baseline.csv").read_bytes())
+        self.run_tool("--changes", self.out.name)
+        self.assertEqual(self.read_changes(), [])
+
+    def test_nonbinding_limits_warn_without_changing_scoring(self):
+        result = self.run_tool(review=8, errors=400)
+        self.assertIn("max_review", result.stderr)
+        self.assertIn("max_errors", result.stderr)
+        self.assertTrue(json.loads(result.stdout)["candidate"]["within_limits"])
+        single = self.run_tool(review=8, errors=0)
+        self.assertIn("max_review", single.stderr)
+        self.assertNotIn("max_errors", single.stderr)
+        self.assertFalse(json.loads(single.stdout)["candidate"]["within_limits"])
+
+    def test_validation_first(self):
+        path = self.folder / "candidate.csv"
+        body = path.read_text(encoding="utf-8")
+        for bad in (body + "T02,repair\n", body.replace("T02,", "other,"),
+                    body.replace("T02,repair", "T02,=SUM(1)")):
+            path.write_text(bad, encoding="utf-8")
+            self.run_tool("--changes", self.out.name, reject=True)
+            self.assertFalse(self.out.exists())
+
+    def test_no_overwrite_or_unsafe_path(self):
+        saved = {p: p.read_bytes() for p in self.folder.iterdir()}
+        self.out.write_bytes(b"previous")
+        for name in ("changes.csv", "key.csv", "./new.csv", "../" + OTHER + ".csv",
+                     str(self.folder / (OTHER + ".csv")), ".hidden.csv", "a" * 65 + ".csv",
+                     "nul.csv", "other.txt"):
+            self.run_tool("--changes", name, reject=True)
+        self.assertEqual(self.out.read_bytes(), b"previous")
+        for path, value in saved.items():
+            self.assertEqual(path.read_bytes(), value)
+        self.assertEqual(set(self.folder.iterdir()), set(saved) | {self.out})
+
+    @unittest.skipUnless(os.name == "posix", "POSIX symlink check")
+    def test_no_symlink_follow(self):
+        target = self.folder / (OTHER + ".csv")
+        self.out.symlink_to(target)
+        self.run_tool("--changes", self.out.name, reject=True)
+        self.assertFalse(target.exists())
 
 
 if __name__ == "__main__":
