@@ -1,15 +1,16 @@
 """Rebuild the offline comparison with Python 3.12, XlsxWriter and rsvg-convert.
 Run python build_workbook.py results/summary.csv emblelabs-breaker.svg
+Append --site to build a copy without the GitHub referral tag.
 The second file is the official wordmark from https://emblelabs.com/assets/emblelabs-breaker.svg.
 This tool only reads local inputs. It writes ticket-routing-review.xlsx in the current folder.
 """
+import argparse
 import csv
 from datetime import datetime
 from hashlib import sha256
 from io import BytesIO, StringIO
 from pathlib import Path
 import subprocess
-import sys
 
 import xlsxwriter
 
@@ -49,7 +50,9 @@ def whole(cell, minimum, maximum):
     return f'ISNUMBER({cell}),{cell}=INT({cell}),{cell}>={minimum},{cell}<={maximum}'
 
 
-def build(csvfile, svgfile, dest):
+def build(csvfile, svgfile, dest, site=False):
+    channel = '' if site else '?utm_source=github&utm_medium=referral'
+    study = f'https://emblelabs.com/enterprise-ai-agents{channel}#ticket-routing'
     rows = read_data(csvfile)
     svg = Path(svgfile).read_bytes()
     if sha256(svg).hexdigest() != WORDMARK_SHA:
@@ -92,6 +95,10 @@ def build(csvfile, svgfile, dest):
         if high: sh.set_row(r-1,high)
         if a==z: sh.write(r-1,a,value,style)
         else: sh.merge_range(r-1,a,r-1,z,value,style)
+    def example(sh, row, end, text):
+        link = body(MIST, 10, font_color=TEAL, bold=True, underline=True)
+        span(sh, row, 0, end, '', link, 22)
+        sh.write_url(row-1, 0, study, link, text)
     def init(sh,idx,widths,bottom,heading,lead,marker,freeze):
         sh.set_tab_color([TEAL, '#5688A0', NAVY][idx-1])
         sh.hide_gridlines(2)
@@ -169,7 +176,7 @@ def build(csvfile, svgfile, dest):
     span(b,21,0,9,'A target is set on the calibration sample. The match rate here uses only automatic assignments on the separate test sample. “n/a” means every request went to review. That row can fit both limits without automating anything.',note,32)
     span(b,22,0,9,'Next    /    Compare your current desk and two candidates on Pilot. See Source for all 24 published rows and attribution.',label2,25)
     span(b,23,0,9,'PolyAI BANKING77  ·  CC BY 4.0  ·  Emble Labs calculations  ·  Illustrative limits. Matches measure agreement with labels, not the quality of service.',note,21)
-    b.set_row(23,4)
+    example(b, 24, 9, 'See how Emble Labs tested routing on 3,080 sample requests')
     pwidth=[21,13,13,13,12,12,13,13,13,16]
     init(p,2,pwidth,25,'Which teams can meet both limits?',
          'Use one held-back batch for all three teams. Enter only counts in teal cells. Leave an untested row blank.',
@@ -218,7 +225,8 @@ def build(csvfile, svgfile, dest):
     span(p,20,0,9,'Check the worksheet with a real benchmark row',headline,23)
     span(p,21,0,9,'For the linear classifier at 95%, type 2,600 matches, 109 mismatches and 371 reviews. At the starting limits the desk can handle the reviews, but automatic mismatches exceed the limit by 59.',hint,34)
     span(p,22,0,9,'Only compare rows that used the same requests and labels. A fit says nothing about time saved, reviewer accuracy or safety. Do not put customer names, ticket text or account details in this file.',note,31)
-    for n in (23,24,25):p.set_row(n-1,3)
+    example(p, 23, 9, 'Try your review limits in the Emble Labs routing demo')
+    for n in (24,25):p.set_row(n-1,3)
     init(s,3,[13,10,12,24,10,10,10,12,10,11,11],39,'Where the counts came from',
          'All rows from summary.csv. The eight shaded test rows feed Benchmark. Targets apply on calibration data. A blank rate means there were no automatic assignments.',
          '03     /     SOURCE     •     POLYAI BANKING77',6)
@@ -247,9 +255,18 @@ def build(csvfile, svgfile, dest):
         ('Label disagreements can reflect ambiguity. Each method used the same public split. No customer rollout, actual review decisions, costs or business outcomes were measured.',20)
     ],33):
         span(s,n,0,10,info,body(PAPER,9.5,font_color=BLUE),height)
-    s.set_row(38,2)
+        if n == 37:
+            url = 'https://' + info.split()[-1]
+            link = body(PAPER, 9.5, font_color=TEAL, underline=True)
+            s.write_url('A37', url, link, info)
+    example(s, 39, 10, 'Read the Emble Labs analysis of the published counts')
     book.close()
 
 
 if __name__=='__main__':
-    build(*sys.argv[1:],dest='ticket-routing-review.xlsx')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('csvfile')
+    parser.add_argument('svgfile')
+    parser.add_argument('--site', action='store_true', help='omit GitHub referral tag')
+    args = parser.parse_args()
+    build(args.csvfile, args.svgfile, 'ticket-routing-review.xlsx', site=args.site)

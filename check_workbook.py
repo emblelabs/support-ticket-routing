@@ -7,6 +7,7 @@ import shutil
 from subprocess import run
 import sys
 from tempfile import TemporaryDirectory
+from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 from openpyxl import load_workbook
 from math import isclose
@@ -16,9 +17,28 @@ root = Path(__file__).resolve().parent
 file = root/'ticket-routing-review.xlsx'
 data=read_data(root/'results'/'summary.csv')
 bench=[d for d in data if d['split']=='test']
+if sys.argv[1:] not in ([], ['--site']):
+    raise SystemExit('Usage: python check_workbook.py [--site]')
+channel = '' if '--site' in sys.argv else '?utm_source=github&utm_medium=referral'
+study = 'https://emblelabs.com/enterprise-ai-agents' + channel
+counts = 'https://github.com/emblelabs/support-ticket-routing/blob/bddd48cc3d7753f3ef136f0039b2fd72f99fdd7c/results/summary.csv'
+expected_links = {
+    ('Benchmark', 'A24'): (study, 'ticket-routing'),
+    ('Pilot', 'A23'): (study, 'ticket-routing'),
+    ('Source', 'A37'): (counts, None),
+    ('Source', 'A39'): (study, 'ticket-routing'),
+}
 with ZipFile(file) as z:
     assert not any(('macro' in k.lower() or 'vbaproject' in k.lower() or 'externalLinks' in k or 'connections' in k) for k in z.namelist())
-    assert all(b'TargetMode="External"' not in z.read(k) for k in z.namelist() if k.endswith('.rels'))
+    # Count all external relationships, including those not attached to a cell.
+    external = []
+    for name in z.namelist():
+        if name.endswith('.rels'):
+            for rel in ET.fromstring(z.read(name)):
+                if rel.get('TargetMode') == 'External':
+                    assert rel.get('Type') == 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink'
+                    external.append(rel.get('Target'))
+    assert sorted(external) == sorted(target for target, _ in expected_links.values())
     assert all(b'hidden="1"' not in z.read(k) for k in z.namelist() if k.startswith('xl/worksheets/') and k.endswith('.xml'))
     assert len([k for k in z.namelist() if k.startswith('xl/media/')])==1
 
@@ -109,6 +129,9 @@ variants=[
  ((26,273),(9,1.1,1),reported),
 ]
 book=load_workbook(file)
+links = {(sh.title,c.coordinate): (c.hyperlink.target,c.hyperlink.location)
+         for sh in book for row in sh for c in row if c.hyperlink}
+assert links == expected_links
 formulas=[c.value for sh in book for row in sh for c in row if c.data_type=='f']
 assert len(formulas)==83
 assert [len(sh.data_validations.dataValidation) for sh in book]==[2,4,0]
@@ -137,4 +160,4 @@ with TemporaryDirectory(dir=root) as tmp:
         except AssertionError:
             print('Failing input',i,case)
             raise
-print('Verified 24 source rows, 83 formulas, 6 validation rules, 18 recalculated variants, 54 desk outcomes and initial caches.')
+print('Verified four source and study links, 24 source rows, 83 formulas, 6 validation rules, 18 recalculated variants, 54 desk outcomes and initial caches.')

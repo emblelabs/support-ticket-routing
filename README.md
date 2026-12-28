@@ -81,7 +81,7 @@ In the [workbook](ticket-routing-review.xlsx), change the two limits on **Benchm
 
 On **Pilot**, choose a fresh batch from your own queue. Agree on the correct destination for each request before showing the batch to providers. Ask your current help desk and each provider to route exactly the same requests. Record three totals for each team, the automatic matches, automatic mismatches and requests held for review. The workbook checks that all three add up. All edits stay in your copy. You never need to enter ticket text or personal details.
 
-The workbook works offline. To reproduce it, use Python 3.12 with XlsxWriter 3.2.9 and the rsvg-convert command. The optional test needs openpyxl 3.1.5 and LibreOffice with soffice on the path. The generator verifies the hashes of both the [company wordmark](https://emblelabs.com/assets/emblelabs-breaker.svg) and the summary before writing a fresh copy. Run the commands in a clean checkout.
+The workbook works offline. On **Pilot**, use the link under your results to see how Emble Labs tested the review queue. **Source** links to the exact counts behind the example. These links open only when you choose them. To reproduce it, use Python 3.12 with XlsxWriter 3.2.9 and the rsvg-convert command. The optional test needs openpyxl 3.1.5 and LibreOffice with soffice on the path. The generator verifies the hashes of both the [company wordmark](https://emblelabs.com/assets/emblelabs-breaker.svg) and the summary before writing a fresh copy. Run the commands in a clean checkout.
 
 ```sh
 curl -fsSL https://emblelabs.com/assets/emblelabs-breaker.svg -o emblelabs-breaker.svg
